@@ -1,0 +1,1819 @@
+/Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/src/retpanel/splits.py:23: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  per_donor = pd.Series(fold).groupby(obs["donor_id"].values).nunique()
+[major_donor_final] 272,687 cells, 35,449 genes, 9 classes, 104 donors
+
+=== fold 0: train 216,671 cells / 83 donors; test 56,016 cells / 21 donors (44s)
+         full_lr k=3000  macro-auPR=1.0000  macro-F1=0.9986  | Wang auPR=0.9666
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+             hvg k=  10  macro-auPR=0.5212  macro-F1=0.4939  | Wang auPR=0.3716
+              de k=  10  macro-auPR=0.9708  macro-F1=0.9258  | Wang auPR=0.7694
+          random k=  10  macro-auPR=0.3401  macro-F1=0.3353  | Wang auPR=0.2315
+          random k=  10  macro-auPR=0.1672  macro-F1=0.1397  | Wang auPR=0.1794
+          random k=  10  macro-auPR=0.3641  macro-F1=0.3640  | Wang auPR=0.2077
+             hvg k=  25  macro-auPR=0.7966  macro-F1=0.7579  | Wang auPR=0.6236
+              de k=  25  macro-auPR=0.9974  macro-F1=0.9823  | Wang auPR=0.8927
+          random k=  25  macro-auPR=0.6472  macro-F1=0.6100  | Wang auPR=0.3896
+          random k=  25  macro-auPR=0.4860  macro-F1=0.4351  | Wang auPR=0.2749
+          random k=  25  macro-auPR=0.4567  macro-F1=0.4207  | Wang auPR=0.2610
+             hvg k=  50  macro-auPR=0.9741  macro-F1=0.9384  | Wang auPR=0.8984
+              de k=  50  macro-auPR=0.9992  macro-F1=0.9921  | Wang auPR=0.9444
+          random k=  50  macro-auPR=0.7909  macro-F1=0.7153  | Wang auPR=0.4810
+          random k=  50  macro-auPR=0.7001  macro-F1=0.6466  | Wang auPR=0.4693
+          random k=  50  macro-auPR=0.7038  macro-F1=0.6495  | Wang auPR=0.4373
+             hvg k= 100  macro-auPR=0.9980  macro-F1=0.9877  | Wang auPR=0.9581
+              de k= 100  macro-auPR=0.9998  macro-F1=0.9965  | Wang auPR=0.9624
+          random k= 100  macro-auPR=0.8887  macro-F1=0.8082  | Wang auPR=0.6612
+          random k= 100  macro-auPR=0.9437  macro-F1=0.8796  | Wang auPR=0.6909
+          random k= 100  macro-auPR=0.8474  macro-F1=0.7730  | Wang auPR=0.6272
+             hvg k= 200  macro-auPR=0.9998  macro-F1=0.9958  | Wang auPR=0.9648
+              de k= 200  macro-auPR=0.9999  macro-F1=0.9979  | Wang auPR=0.9624
+          random k= 200  macro-auPR=0.9793  macro-F1=0.9336  | Wang auPR=0.8139
+          random k= 200  macro-auPR=0.9891  macro-F1=0.9576  | Wang auPR=0.8338
+          random k= 200  macro-auPR=0.9819  macro-F1=0.9446  | Wang auPR=0.8402
+  training concrete k=10 seed=0
+  ep   0 T=1.582 cls=0.343 acc=0.896 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.243 acc=0.915 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.175 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.158 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.151 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.149 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.150 acc=0.951 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9892  macro-F1=0.9495  | Wang auPR=0.8423
+        concrete k=  10  macro-auPR=0.9826  macro-F1=0.9456  | Wang auPR=0.8545
+  training concrete k=10 seed=1
+  ep   0 T=1.582 cls=0.353 acc=0.891 adv=0.000 adv_acc=0.000 unique=9
+  ep   5 T=0.487 cls=0.222 acc=0.929 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.204 acc=0.939 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.197 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.194 acc=0.941 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.191 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.191 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9797  macro-F1=0.9285  | Wang auPR=0.8295
+        concrete k=  10  macro-auPR=0.9710  macro-F1=0.9322  | Wang auPR=0.8052
+  training concrete k=10 seed=2
+  ep   0 T=1.582 cls=0.352 acc=0.892 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.207 acc=0.930 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.206 acc=0.935 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.195 acc=0.939 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.193 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.190 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.190 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9822  macro-F1=0.9311  | Wang auPR=0.8043
+        concrete k=  10  macro-auPR=0.9741  macro-F1=0.9295  | Wang auPR=0.7923
+  training concrete_deinit k=10 seed=0
+  ep   0 T=1.582 cls=0.261 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.169 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.160 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.151 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.150 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.148 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.148 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9889  macro-F1=0.9481  | Wang auPR=0.8278
+  concrete_deinit k=  10  macro-auPR=0.9813  macro-F1=0.9430  | Wang auPR=0.8168
+  training concrete_deinit k=10 seed=1
+  ep   0 T=1.582 cls=0.265 acc=0.923 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.179 acc=0.944 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.175 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.169 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.167 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.164 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.164 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9848  macro-F1=0.9377  | Wang auPR=0.8165
+  concrete_deinit k=  10  macro-auPR=0.9778  macro-F1=0.9357  | Wang auPR=0.7840
+  training concrete_deinit k=10 seed=2
+  ep   0 T=1.582 cls=0.268 acc=0.921 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.174 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.166 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.161 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.157 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.155 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.155 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9879  macro-F1=0.9427  | Wang auPR=0.8133
+  concrete_deinit k=  10  macro-auPR=0.9811  macro-F1=0.9404  | Wang auPR=0.8039
+  training concrete k=25 seed=0
+  ep   0 T=1.582 cls=0.269 acc=0.917 adv=0.000 adv_acc=0.000 unique=22
+  ep   5 T=0.487 cls=0.047 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.039 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.033 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9880  | Wang auPR=0.9080
+        concrete k=  25  macro-auPR=0.9985  macro-F1=0.9874  | Wang auPR=0.9152
+  training concrete k=25 seed=1
+  ep   0 T=1.582 cls=0.269 acc=0.919 adv=0.000 adv_acc=0.000 unique=23
+  ep   5 T=0.487 cls=0.046 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.039 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.032 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.029 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9878  | Wang auPR=0.9094
+        concrete k=  25  macro-auPR=0.9984  macro-F1=0.9863  | Wang auPR=0.9212
+  training concrete k=25 seed=2
+  ep   0 T=1.582 cls=0.267 acc=0.923 adv=0.000 adv_acc=0.000 unique=22
+  ep   5 T=0.487 cls=0.045 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.025 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9990  macro-F1=0.9906  | Wang auPR=0.9227
+        concrete k=  25  macro-auPR=0.9985  macro-F1=0.9889  | Wang auPR=0.9262
+  training concrete_deinit k=25 seed=0
+  ep   0 T=1.582 cls=0.144 acc=0.964 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.041 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.037 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.028 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.025 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9991  macro-F1=0.9898  | Wang auPR=0.9101
+  concrete_deinit k=  25  macro-auPR=0.9985  macro-F1=0.9878  | Wang auPR=0.9168
+  training concrete_deinit k=25 seed=1
+  ep   0 T=1.582 cls=0.145 acc=0.964 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.047 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.040 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.036 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.031 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.030 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9987  macro-F1=0.9880  | Wang auPR=0.9204
+  concrete_deinit k=  25  macro-auPR=0.9977  macro-F1=0.9848  | Wang auPR=0.9282
+  training concrete_deinit k=25 seed=2
+  ep   0 T=1.582 cls=0.147 acc=0.964 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.043 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.036 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.032 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.025 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9884  | Wang auPR=0.9056
+  concrete_deinit k=  25  macro-auPR=0.9981  macro-F1=0.9859  | Wang auPR=0.9157
+  training concrete k=50 seed=0
+  ep   0 T=1.582 cls=0.221 acc=0.939 adv=0.000 adv_acc=0.000 unique=42
+  ep   5 T=0.487 cls=0.022 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9997  macro-F1=0.9953  | Wang auPR=0.9316
+        concrete k=  50  macro-auPR=0.9996  macro-F1=0.9948  | Wang auPR=0.9485
+  training concrete k=50 seed=1
+  ep   0 T=1.582 cls=0.230 acc=0.934 adv=0.000 adv_acc=0.000 unique=46
+  ep   5 T=0.487 cls=0.024 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9996  macro-F1=0.9938  | Wang auPR=0.9282
+        concrete k=  50  macro-auPR=0.9995  macro-F1=0.9941  | Wang auPR=0.9595
+  training concrete k=50 seed=2
+  ep   0 T=1.582 cls=0.223 acc=0.938 adv=0.000 adv_acc=0.000 unique=38
+  ep   5 T=0.487 cls=0.023 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.016 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9994  macro-F1=0.9944  | Wang auPR=0.9353
+        concrete k=  50  macro-auPR=0.9994  macro-F1=0.9942  | Wang auPR=0.9543
+  training concrete_deinit k=50 seed=0
+  ep   0 T=1.582 cls=0.111 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.018 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9994  macro-F1=0.9946  | Wang auPR=0.9412
+  concrete_deinit k=  50  macro-auPR=0.9994  macro-F1=0.9939  | Wang auPR=0.9554
+  training concrete_deinit k=50 seed=1
+  ep   0 T=1.582 cls=0.111 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.018 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9995  macro-F1=0.9945  | Wang auPR=0.9427
+  concrete_deinit k=  50  macro-auPR=0.9995  macro-F1=0.9936  | Wang auPR=0.9535
+  training concrete_deinit k=50 seed=2
+  ep   0 T=1.582 cls=0.104 acc=0.980 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.017 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9995  macro-F1=0.9952  | Wang auPR=0.9333
+  concrete_deinit k=  50  macro-auPR=0.9994  macro-F1=0.9947  | Wang auPR=0.9499
+  training concrete k=100 seed=0
+  ep   0 T=1.582 cls=0.189 acc=0.949 adv=0.000 adv_acc=0.000 unique=72
+  ep   5 T=0.487 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9997  macro-F1=0.9967  | Wang auPR=0.9484
+        concrete k= 100  macro-auPR=0.9998  macro-F1=0.9965  | Wang auPR=0.9631
+  training concrete k=100 seed=1
+  ep   0 T=1.582 cls=0.190 acc=0.950 adv=0.000 adv_acc=0.000 unique=70
+  ep   5 T=0.487 cls=0.013 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9998  macro-F1=0.9963  | Wang auPR=0.9588
+        concrete k= 100  macro-auPR=0.9998  macro-F1=0.9966  | Wang auPR=0.9668
+  training concrete k=100 seed=2
+  ep   0 T=1.582 cls=0.191 acc=0.949 adv=0.000 adv_acc=0.000 unique=71
+  ep   5 T=0.487 cls=0.013 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9995  macro-F1=0.9963  | Wang auPR=0.9446
+        concrete k= 100  macro-auPR=0.9997  macro-F1=0.9964  | Wang auPR=0.9653
+  training concrete_deinit k=100 seed=0
+  ep   0 T=1.582 cls=0.080 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9997  macro-F1=0.9964  | Wang auPR=0.9551
+  concrete_deinit k= 100  macro-auPR=0.9998  macro-F1=0.9964  | Wang auPR=0.9619
+  training concrete_deinit k=100 seed=1
+  ep   0 T=1.582 cls=0.085 acc=0.985 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9998  macro-F1=0.9964  | Wang auPR=0.9583
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9964  | Wang auPR=0.9612
+  training concrete_deinit k=100 seed=2
+  ep   0 T=1.582 cls=0.082 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9997  macro-F1=0.9969  | Wang auPR=0.9549
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9967  | Wang auPR=0.9627
+  training concrete k=200 seed=0
+  ep   0 T=1.582 cls=0.164 acc=0.958 adv=0.000 adv_acc=0.000 unique=104
+  ep   5 T=0.487 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9998  macro-F1=0.9972  | Wang auPR=0.9521
+        concrete k= 200  macro-auPR=0.9999  macro-F1=0.9977  | Wang auPR=0.9599
+  training concrete k=200 seed=1
+  ep   0 T=1.582 cls=0.163 acc=0.956 adv=0.000 adv_acc=0.000 unique=109
+  ep   5 T=0.487 cls=0.009 acc=0.998 adv=0.000 adv_acc=0.000 unique=199
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9998  macro-F1=0.9970  | Wang auPR=0.9570
+        concrete k= 200  macro-auPR=0.9999  macro-F1=0.9978  | Wang auPR=0.9626
+  training concrete k=200 seed=2
+  ep   0 T=1.582 cls=0.170 acc=0.955 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.009 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=199
+    concrete_mlp k= 200  macro-auPR=0.9998  macro-F1=0.9975  | Wang auPR=0.9526
+        concrete k= 200  macro-auPR=0.9999  macro-F1=0.9977  | Wang auPR=0.9660
+  training concrete_deinit k=200 seed=0
+  ep   0 T=1.582 cls=0.071 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9973  | Wang auPR=0.9557
+  concrete_deinit k= 200  macro-auPR=0.9999  macro-F1=0.9979  | Wang auPR=0.9624
+  training concrete_deinit k=200 seed=1
+  ep   0 T=1.582 cls=0.074 acc=0.987 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9997  macro-F1=0.9972  | Wang auPR=0.9544
+  concrete_deinit k= 200  macro-auPR=0.9999  macro-F1=0.9979  | Wang auPR=0.9625
+  training concrete_deinit k=200 seed=2
+  ep   0 T=1.582 cls=0.074 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9974  | Wang auPR=0.9559
+  concrete_deinit k= 200  macro-auPR=0.9999  macro-F1=0.9979  | Wang auPR=0.9624
+
+=== fold 1: train 217,145 cells / 83 donors; test 55,542 cells / 21 donors (1722s)
+         full_lr k=3000  macro-auPR=0.9998  macro-F1=0.9963  | Wang auPR=0.9682
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+             hvg k=  10  macro-auPR=0.5093  macro-F1=0.4816  | Wang auPR=0.3696
+              de k=  10  macro-auPR=0.9555  macro-F1=0.9094  | Wang auPR=0.7917
+          random k=  10  macro-auPR=0.2456  macro-F1=0.2082  | Wang auPR=0.1643
+          random k=  10  macro-auPR=0.2651  macro-F1=0.2325  | Wang auPR=0.2022
+          random k=  10  macro-auPR=0.2593  macro-F1=0.2408  | Wang auPR=0.1530
+             hvg k=  25  macro-auPR=0.7929  macro-F1=0.7587  | Wang auPR=0.6285
+              de k=  25  macro-auPR=0.9942  macro-F1=0.9770  | Wang auPR=0.9101
+          random k=  25  macro-auPR=0.5498  macro-F1=0.5164  | Wang auPR=0.3098
+          random k=  25  macro-auPR=0.2875  macro-F1=0.2631  | Wang auPR=0.1888
+          random k=  25  macro-auPR=0.4464  macro-F1=0.4330  | Wang auPR=0.3363
+             hvg k=  50  macro-auPR=0.9410  macro-F1=0.8971  | Wang auPR=0.8582
+              de k=  50  macro-auPR=0.9980  macro-F1=0.9885  | Wang auPR=0.9438
+          random k=  50  macro-auPR=0.6944  macro-F1=0.6320  | Wang auPR=0.3887
+          random k=  50  macro-auPR=0.6593  macro-F1=0.6088  | Wang auPR=0.3884
+          random k=  50  macro-auPR=0.6682  macro-F1=0.6167  | Wang auPR=0.4571
+             hvg k= 100  macro-auPR=0.9971  macro-F1=0.9860  | Wang auPR=0.9564
+              de k= 100  macro-auPR=0.9994  macro-F1=0.9935  | Wang auPR=0.9629
+          random k= 100  macro-auPR=0.9276  macro-F1=0.8643  | Wang auPR=0.6991
+          random k= 100  macro-auPR=0.8939  macro-F1=0.8267  | Wang auPR=0.7031
+          random k= 100  macro-auPR=0.7026  macro-F1=0.6483  | Wang auPR=0.5164
+             hvg k= 200  macro-auPR=0.9992  macro-F1=0.9924  | Wang auPR=0.9667
+              de k= 200  macro-auPR=0.9996  macro-F1=0.9944  | Wang auPR=0.9638
+          random k= 200  macro-auPR=0.9759  macro-F1=0.9340  | Wang auPR=0.8352
+          random k= 200  macro-auPR=0.9854  macro-F1=0.9502  | Wang auPR=0.8436
+          random k= 200  macro-auPR=0.9884  macro-F1=0.9574  | Wang auPR=0.8663
+  training concrete k=10 seed=0
+  ep   0 T=1.582 cls=0.330 acc=0.899 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.208 acc=0.931 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.171 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.165 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.161 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.156 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.154 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9792  macro-F1=0.9320  | Wang auPR=0.8561
+        concrete k=  10  macro-auPR=0.9713  macro-F1=0.9279  | Wang auPR=0.8464
+  training concrete k=10 seed=1
+  ep   0 T=1.582 cls=0.350 acc=0.896 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.200 acc=0.931 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.179 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.171 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.168 acc=0.943 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.167 acc=0.944 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.165 acc=0.944 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9767  macro-F1=0.9254  | Wang auPR=0.8022
+        concrete k=  10  macro-auPR=0.9629  macro-F1=0.9181  | Wang auPR=0.7664
+  training concrete k=10 seed=2
+  ep   0 T=1.582 cls=0.332 acc=0.896 adv=0.000 adv_acc=0.000 unique=9
+  ep   5 T=0.487 cls=0.200 acc=0.933 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.201 acc=0.937 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.195 acc=0.938 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.190 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.185 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.186 acc=0.941 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9754  macro-F1=0.9252  | Wang auPR=0.8129
+        concrete k=  10  macro-auPR=0.9651  macro-F1=0.9220  | Wang auPR=0.7760
+  training concrete_deinit k=10 seed=0
+  ep   0 T=1.582 cls=0.247 acc=0.926 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.167 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.165 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.157 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.154 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.151 acc=0.954 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.150 acc=0.954 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9805  macro-F1=0.9278  | Wang auPR=0.8406
+  concrete_deinit k=  10  macro-auPR=0.9738  macro-F1=0.9351  | Wang auPR=0.8111
+  training concrete_deinit k=10 seed=1
+  ep   0 T=1.582 cls=0.248 acc=0.926 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.156 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.144 acc=0.955 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.141 acc=0.956 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.139 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.139 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.138 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9828  macro-F1=0.9422  | Wang auPR=0.8208
+  concrete_deinit k=  10  macro-auPR=0.9745  macro-F1=0.9356  | Wang auPR=0.7870
+  training concrete_deinit k=10 seed=2
+  ep   0 T=1.582 cls=0.256 acc=0.923 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.175 acc=0.943 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.185 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.171 acc=0.945 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.168 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.167 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.163 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9773  macro-F1=0.9256  | Wang auPR=0.8151
+  concrete_deinit k=  10  macro-auPR=0.9675  macro-F1=0.9254  | Wang auPR=0.7718
+  training concrete k=25 seed=0
+  ep   0 T=1.582 cls=0.261 acc=0.920 adv=0.000 adv_acc=0.000 unique=23
+  ep   5 T=0.487 cls=0.043 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.025 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9971  macro-F1=0.9817  | Wang auPR=0.9105
+        concrete k=  25  macro-auPR=0.9962  macro-F1=0.9822  | Wang auPR=0.9201
+  training concrete k=25 seed=1
+  ep   0 T=1.582 cls=0.274 acc=0.916 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.048 acc=0.985 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.036 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.028 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9967  macro-F1=0.9803  | Wang auPR=0.9192
+        concrete k=  25  macro-auPR=0.9953  macro-F1=0.9816  | Wang auPR=0.9135
+  training concrete k=25 seed=2
+  ep   0 T=1.582 cls=0.258 acc=0.927 adv=0.000 adv_acc=0.000 unique=24
+  ep   5 T=0.487 cls=0.047 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.037 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.032 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9961  macro-F1=0.9794  | Wang auPR=0.9015
+        concrete k=  25  macro-auPR=0.9954  macro-F1=0.9791  | Wang auPR=0.9032
+  training concrete_deinit k=25 seed=0
+  ep   0 T=1.582 cls=0.130 acc=0.968 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.040 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.026 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.024 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.023 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9974  macro-F1=0.9837  | Wang auPR=0.9041
+  concrete_deinit k=  25  macro-auPR=0.9958  macro-F1=0.9822  | Wang auPR=0.9164
+  training concrete_deinit k=25 seed=1
+  ep   0 T=1.582 cls=0.136 acc=0.966 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.038 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.023 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.021 acc=0.993 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9973  macro-F1=0.9849  | Wang auPR=0.9243
+  concrete_deinit k=  25  macro-auPR=0.9960  macro-F1=0.9817  | Wang auPR=0.9364
+  training concrete_deinit k=25 seed=2
+  ep   0 T=1.582 cls=0.131 acc=0.969 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.042 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.039 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.031 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.027 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9956  macro-F1=0.9788  | Wang auPR=0.8834
+  concrete_deinit k=  25  macro-auPR=0.9940  macro-F1=0.9764  | Wang auPR=0.8963
+  training concrete k=50 seed=0
+  ep   0 T=1.582 cls=0.223 acc=0.937 adv=0.000 adv_acc=0.000 unique=39
+  ep   5 T=0.487 cls=0.020 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9988  macro-F1=0.9898  | Wang auPR=0.9357
+        concrete k=  50  macro-auPR=0.9988  macro-F1=0.9918  | Wang auPR=0.9436
+  training concrete k=50 seed=1
+  ep   0 T=1.582 cls=0.225 acc=0.935 adv=0.000 adv_acc=0.000 unique=41
+  ep   5 T=0.487 cls=0.020 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9991  macro-F1=0.9908  | Wang auPR=0.9336
+        concrete k=  50  macro-auPR=0.9989  macro-F1=0.9907  | Wang auPR=0.9460
+  training concrete k=50 seed=2
+  ep   0 T=1.582 cls=0.220 acc=0.938 adv=0.000 adv_acc=0.000 unique=42
+  ep   5 T=0.487 cls=0.019 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9989  macro-F1=0.9909  | Wang auPR=0.9288
+        concrete k=  50  macro-auPR=0.9989  macro-F1=0.9911  | Wang auPR=0.9412
+  training concrete_deinit k=50 seed=0
+  ep   0 T=1.582 cls=0.107 acc=0.978 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9988  macro-F1=0.9911  | Wang auPR=0.9370
+  concrete_deinit k=  50  macro-auPR=0.9985  macro-F1=0.9902  | Wang auPR=0.9406
+  training concrete_deinit k=50 seed=1
+  ep   0 T=1.582 cls=0.108 acc=0.976 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9989  macro-F1=0.9909  | Wang auPR=0.9436
+  concrete_deinit k=  50  macro-auPR=0.9987  macro-F1=0.9911  | Wang auPR=0.9505
+  training concrete_deinit k=50 seed=2
+  ep   0 T=1.582 cls=0.103 acc=0.979 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9989  macro-F1=0.9908  | Wang auPR=0.9530
+  concrete_deinit k=  50  macro-auPR=0.9984  macro-F1=0.9908  | Wang auPR=0.9555
+  training concrete k=100 seed=0
+  ep   0 T=1.582 cls=0.183 acc=0.952 adv=0.000 adv_acc=0.000 unique=71
+  ep   5 T=0.487 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.005 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9995  macro-F1=0.9937  | Wang auPR=0.9612
+        concrete k= 100  macro-auPR=0.9994  macro-F1=0.9933  | Wang auPR=0.9665
+  training concrete k=100 seed=1
+  ep   0 T=1.582 cls=0.186 acc=0.950 adv=0.000 adv_acc=0.000 unique=63
+  ep   5 T=0.487 cls=0.014 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9996  macro-F1=0.9939  | Wang auPR=0.9551
+        concrete k= 100  macro-auPR=0.9994  macro-F1=0.9938  | Wang auPR=0.9647
+  training concrete k=100 seed=2
+  ep   0 T=1.582 cls=0.184 acc=0.951 adv=0.000 adv_acc=0.000 unique=69
+  ep   5 T=0.487 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9995  macro-F1=0.9934  | Wang auPR=0.9419
+        concrete k= 100  macro-auPR=0.9994  macro-F1=0.9940  | Wang auPR=0.9576
+  training concrete_deinit k=100 seed=0
+  ep   0 T=1.582 cls=0.075 acc=0.987 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9996  macro-F1=0.9934  | Wang auPR=0.9625
+  concrete_deinit k= 100  macro-auPR=0.9994  macro-F1=0.9932  | Wang auPR=0.9649
+  training concrete_deinit k=100 seed=1
+  ep   0 T=1.582 cls=0.079 acc=0.987 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9995  macro-F1=0.9933  | Wang auPR=0.9616
+  concrete_deinit k= 100  macro-auPR=0.9994  macro-F1=0.9939  | Wang auPR=0.9635
+  training concrete_deinit k=100 seed=2
+  ep   0 T=1.582 cls=0.080 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.001 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9994  macro-F1=0.9943  | Wang auPR=0.9545
+  concrete_deinit k= 100  macro-auPR=0.9993  macro-F1=0.9935  | Wang auPR=0.9625
+  training concrete k=200 seed=0
+  ep   0 T=1.582 cls=0.166 acc=0.957 adv=0.000 adv_acc=0.000 unique=105
+  ep   5 T=0.487 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9953  | Wang auPR=0.9599
+        concrete k= 200  macro-auPR=0.9996  macro-F1=0.9950  | Wang auPR=0.9654
+  training concrete k=200 seed=1
+  ep   0 T=1.582 cls=0.159 acc=0.958 adv=0.000 adv_acc=0.000 unique=103
+  ep   5 T=0.487 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=199
+    concrete_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9946  | Wang auPR=0.9655
+        concrete k= 200  macro-auPR=0.9996  macro-F1=0.9948  | Wang auPR=0.9649
+  training concrete k=200 seed=2
+  ep   0 T=1.582 cls=0.164 acc=0.959 adv=0.000 adv_acc=0.000 unique=99
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9943  | Wang auPR=0.9626
+        concrete k= 200  macro-auPR=0.9996  macro-F1=0.9939  | Wang auPR=0.9619
+  training concrete_deinit k=200 seed=0
+  ep   0 T=1.582 cls=0.067 acc=0.989 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9954  | Wang auPR=0.9576
+  concrete_deinit k= 200  macro-auPR=0.9996  macro-F1=0.9944  | Wang auPR=0.9639
+  training concrete_deinit k=200 seed=1
+  ep   0 T=1.582 cls=0.070 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9995  macro-F1=0.9947  | Wang auPR=0.9561
+  concrete_deinit k= 200  macro-auPR=0.9996  macro-F1=0.9943  | Wang auPR=0.9644
+  training concrete_deinit k=200 seed=2
+  ep   0 T=1.582 cls=0.072 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9948  | Wang auPR=0.9629
+  concrete_deinit k= 200  macro-auPR=0.9996  macro-F1=0.9944  | Wang auPR=0.9638
+
+=== fold 2: train 219,982 cells / 84 donors; test 52,705 cells / 20 donors (3240s)
+         full_lr k=3000  macro-auPR=1.0000  macro-F1=0.9984  | Wang auPR=0.9671
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+             hvg k=  10  macro-auPR=0.5162  macro-F1=0.4914  | Wang auPR=0.3703
+              de k=  10  macro-auPR=0.9613  macro-F1=0.9137  | Wang auPR=0.7913
+          random k=  10  macro-auPR=0.2421  macro-F1=0.2449  | Wang auPR=0.1649
+          random k=  10  macro-auPR=0.2732  macro-F1=0.2288  | Wang auPR=0.1738
+          random k=  10  macro-auPR=0.1779  macro-F1=0.1410  | Wang auPR=0.1572
+             hvg k=  25  macro-auPR=0.8111  macro-F1=0.7735  | Wang auPR=0.6411
+              de k=  25  macro-auPR=0.9974  macro-F1=0.9801  | Wang auPR=0.9061
+          random k=  25  macro-auPR=0.4850  macro-F1=0.4331  | Wang auPR=0.3163
+          random k=  25  macro-auPR=0.3013  macro-F1=0.2810  | Wang auPR=0.1742
+          random k=  25  macro-auPR=0.3600  macro-F1=0.3423  | Wang auPR=0.2201
+             hvg k=  50  macro-auPR=0.9795  macro-F1=0.9491  | Wang auPR=0.9037
+              de k=  50  macro-auPR=0.9995  macro-F1=0.9912  | Wang auPR=0.9428
+          random k=  50  macro-auPR=0.6347  macro-F1=0.5891  | Wang auPR=0.4175
+          random k=  50  macro-auPR=0.8034  macro-F1=0.7400  | Wang auPR=0.5163
+          random k=  50  macro-auPR=0.6226  macro-F1=0.5838  | Wang auPR=0.3952
+             hvg k= 100  macro-auPR=0.9982  macro-F1=0.9891  | Wang auPR=0.9555
+              de k= 100  macro-auPR=0.9999  macro-F1=0.9969  | Wang auPR=0.9626
+          random k= 100  macro-auPR=0.9193  macro-F1=0.8469  | Wang auPR=0.6703
+          random k= 100  macro-auPR=0.9229  macro-F1=0.8542  | Wang auPR=0.7000
+          random k= 100  macro-auPR=0.9353  macro-F1=0.8733  | Wang auPR=0.7158
+             hvg k= 200  macro-auPR=0.9998  macro-F1=0.9964  | Wang auPR=0.9658
+              de k= 200  macro-auPR=1.0000  macro-F1=0.9976  | Wang auPR=0.9617
+          random k= 200  macro-auPR=0.9798  macro-F1=0.9376  | Wang auPR=0.8237
+          random k= 200  macro-auPR=0.9860  macro-F1=0.9500  | Wang auPR=0.8690
+          random k= 200  macro-auPR=0.9828  macro-F1=0.9446  | Wang auPR=0.8509
+  training concrete k=10 seed=0
+  ep   0 T=1.582 cls=0.343 acc=0.896 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.246 acc=0.918 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.203 acc=0.933 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.194 acc=0.936 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.190 acc=0.937 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.187 acc=0.938 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.188 acc=0.938 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9755  macro-F1=0.9265  | Wang auPR=0.8338
+        concrete k=  10  macro-auPR=0.9693  macro-F1=0.9233  | Wang auPR=0.8319
+  training concrete k=10 seed=1
+  ep   0 T=1.582 cls=0.339 acc=0.899 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.233 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.228 acc=0.923 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.220 acc=0.927 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.216 acc=0.929 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.212 acc=0.929 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.211 acc=0.931 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9742  macro-F1=0.9110  | Wang auPR=0.8085
+        concrete k=  10  macro-auPR=0.9673  macro-F1=0.9160  | Wang auPR=0.7907
+  training concrete k=10 seed=2
+  ep   0 T=1.582 cls=0.350 acc=0.886 adv=0.000 adv_acc=0.000 unique=9
+  ep   5 T=0.487 cls=0.228 acc=0.922 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.173 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.164 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.159 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.158 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.156 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9853  macro-F1=0.9420  | Wang auPR=0.8418
+        concrete k=  10  macro-auPR=0.9689  macro-F1=0.9315  | Wang auPR=0.8050
+  training concrete_deinit k=10 seed=0
+  ep   0 T=1.582 cls=0.260 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.169 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.170 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.161 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.158 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.157 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.155 acc=0.954 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9855  macro-F1=0.9411  | Wang auPR=0.8406
+  concrete_deinit k=  10  macro-auPR=0.9778  macro-F1=0.9346  | Wang auPR=0.8112
+  training concrete_deinit k=10 seed=1
+  ep   0 T=1.582 cls=0.255 acc=0.926 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.165 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.158 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.156 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.151 acc=0.951 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.148 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.146 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9877  macro-F1=0.9499  | Wang auPR=0.8266
+  concrete_deinit k=  10  macro-auPR=0.9802  macro-F1=0.9372  | Wang auPR=0.8144
+  training concrete_deinit k=10 seed=2
+  ep   0 T=1.582 cls=0.258 acc=0.923 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.171 acc=0.944 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.166 acc=0.945 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.166 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.158 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.155 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.154 acc=0.949 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9869  macro-F1=0.9459  | Wang auPR=0.8137
+  concrete_deinit k=  10  macro-auPR=0.9799  macro-F1=0.9381  | Wang auPR=0.8040
+  training concrete k=25 seed=0
+  ep   0 T=1.582 cls=0.259 acc=0.924 adv=0.000 adv_acc=0.000 unique=23
+  ep   5 T=0.487 cls=0.047 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.042 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.035 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9990  macro-F1=0.9859  | Wang auPR=0.9099
+        concrete k=  25  macro-auPR=0.9986  macro-F1=0.9849  | Wang auPR=0.9232
+  training concrete k=25 seed=1
+  ep   0 T=1.582 cls=0.269 acc=0.922 adv=0.000 adv_acc=0.000 unique=24
+  ep   5 T=0.487 cls=0.050 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.041 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.037 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.032 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.029 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9987  macro-F1=0.9853  | Wang auPR=0.9189
+        concrete k=  25  macro-auPR=0.9981  macro-F1=0.9840  | Wang auPR=0.9224
+  training concrete k=25 seed=2
+  ep   0 T=1.582 cls=0.255 acc=0.925 adv=0.000 adv_acc=0.000 unique=20
+  ep   5 T=0.487 cls=0.047 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.040 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.036 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.032 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9855  | Wang auPR=0.9178
+        concrete k=  25  macro-auPR=0.9984  macro-F1=0.9861  | Wang auPR=0.9313
+  training concrete_deinit k=25 seed=0
+  ep   0 T=1.582 cls=0.137 acc=0.966 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.047 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.041 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.035 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9988  macro-F1=0.9858  | Wang auPR=0.9007
+  concrete_deinit k=  25  macro-auPR=0.9978  macro-F1=0.9811  | Wang auPR=0.9195
+  training concrete_deinit k=25 seed=1
+  ep   0 T=1.582 cls=0.141 acc=0.965 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.045 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.036 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.032 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.027 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9867  | Wang auPR=0.9028
+  concrete_deinit k=  25  macro-auPR=0.9984  macro-F1=0.9849  | Wang auPR=0.9305
+  training concrete_deinit k=25 seed=2
+  ep   0 T=1.582 cls=0.140 acc=0.967 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.047 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.038 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9991  macro-F1=0.9872  | Wang auPR=0.8911
+  concrete_deinit k=  25  macro-auPR=0.9986  macro-F1=0.9854  | Wang auPR=0.9124
+  training concrete k=50 seed=0
+  ep   0 T=1.582 cls=0.217 acc=0.939 adv=0.000 adv_acc=0.000 unique=45
+  ep   5 T=0.487 cls=0.024 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.016 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9998  macro-F1=0.9949  | Wang auPR=0.9289
+        concrete k=  50  macro-auPR=0.9998  macro-F1=0.9942  | Wang auPR=0.9485
+  training concrete k=50 seed=1
+  ep   0 T=1.582 cls=0.225 acc=0.935 adv=0.000 adv_acc=0.000 unique=40
+  ep   5 T=0.487 cls=0.021 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.016 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9998  macro-F1=0.9948  | Wang auPR=0.9291
+        concrete k=  50  macro-auPR=0.9996  macro-F1=0.9939  | Wang auPR=0.9413
+  training concrete k=50 seed=2
+  ep   0 T=1.582 cls=0.214 acc=0.940 adv=0.000 adv_acc=0.000 unique=38
+  ep   5 T=0.487 cls=0.024 acc=0.993 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.016 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9997  macro-F1=0.9936  | Wang auPR=0.9357
+        concrete k=  50  macro-auPR=0.9997  macro-F1=0.9950  | Wang auPR=0.9476
+  training concrete_deinit k=50 seed=0
+  ep   0 T=1.582 cls=0.111 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.018 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9998  macro-F1=0.9948  | Wang auPR=0.9362
+  concrete_deinit k=  50  macro-auPR=0.9998  macro-F1=0.9950  | Wang auPR=0.9538
+  training concrete_deinit k=50 seed=1
+  ep   0 T=1.582 cls=0.106 acc=0.978 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.019 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9998  macro-F1=0.9948  | Wang auPR=0.9301
+  concrete_deinit k=  50  macro-auPR=0.9998  macro-F1=0.9948  | Wang auPR=0.9531
+  training concrete_deinit k=50 seed=2
+  ep   0 T=1.582 cls=0.108 acc=0.978 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.018 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9998  macro-F1=0.9947  | Wang auPR=0.9395
+  concrete_deinit k=  50  macro-auPR=0.9997  macro-F1=0.9943  | Wang auPR=0.9513
+  training concrete k=100 seed=0
+  ep   0 T=1.582 cls=0.179 acc=0.951 adv=0.000 adv_acc=0.000 unique=67
+  ep   5 T=0.487 cls=0.013 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9972  | Wang auPR=0.9504
+        concrete k= 100  macro-auPR=0.9999  macro-F1=0.9970  | Wang auPR=0.9642
+  training concrete k=100 seed=1
+  ep   0 T=1.582 cls=0.187 acc=0.949 adv=0.000 adv_acc=0.000 unique=71
+  ep   5 T=0.487 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9957  | Wang auPR=0.9433
+        concrete k= 100  macro-auPR=0.9999  macro-F1=0.9970  | Wang auPR=0.9620
+  training concrete k=100 seed=2
+  ep   0 T=1.582 cls=0.187 acc=0.950 adv=0.000 adv_acc=0.000 unique=71
+  ep   5 T=0.487 cls=0.013 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9972  | Wang auPR=0.9503
+        concrete k= 100  macro-auPR=0.9999  macro-F1=0.9972  | Wang auPR=0.9551
+  training concrete_deinit k=100 seed=0
+  ep   0 T=1.582 cls=0.081 acc=0.985 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.005 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9964  | Wang auPR=0.9545
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9974  | Wang auPR=0.9587
+  training concrete_deinit k=100 seed=1
+  ep   0 T=1.582 cls=0.084 acc=0.985 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9967  | Wang auPR=0.9601
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9969  | Wang auPR=0.9633
+  training concrete_deinit k=100 seed=2
+  ep   0 T=1.582 cls=0.081 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9966  | Wang auPR=0.9530
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9971  | Wang auPR=0.9590
+  training concrete k=200 seed=0
+  ep   0 T=1.582 cls=0.166 acc=0.958 adv=0.000 adv_acc=0.000 unique=95
+  ep   5 T=0.487 cls=0.009 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9998  macro-F1=0.9975  | Wang auPR=0.9619
+        concrete k= 200  macro-auPR=1.0000  macro-F1=0.9981  | Wang auPR=0.9676
+  training concrete k=200 seed=1
+  ep   0 T=1.582 cls=0.162 acc=0.957 adv=0.000 adv_acc=0.000 unique=104
+  ep   5 T=0.487 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.005 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9974  | Wang auPR=0.9636
+        concrete k= 200  macro-auPR=1.0000  macro-F1=0.9977  | Wang auPR=0.9652
+  training concrete k=200 seed=2
+  ep   0 T=1.582 cls=0.164 acc=0.956 adv=0.000 adv_acc=0.000 unique=106
+  ep   5 T=0.487 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=1.0000  macro-F1=0.9979  | Wang auPR=0.9608
+        concrete k= 200  macro-auPR=0.9999  macro-F1=0.9977  | Wang auPR=0.9617
+  training concrete_deinit k=200 seed=0
+  ep   0 T=1.582 cls=0.071 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=1.0000  macro-F1=0.9979  | Wang auPR=0.9523
+  concrete_deinit k= 200  macro-auPR=1.0000  macro-F1=0.9976  | Wang auPR=0.9617
+  training concrete_deinit k=200 seed=1
+  ep   0 T=1.582 cls=0.070 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=1.0000  macro-F1=0.9980  | Wang auPR=0.9562
+  concrete_deinit k= 200  macro-auPR=1.0000  macro-F1=0.9977  | Wang auPR=0.9617
+  training concrete_deinit k=200 seed=2
+  ep   0 T=1.582 cls=0.075 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=1.0000  macro-F1=0.9981  | Wang auPR=0.9554
+  concrete_deinit k= 200  macro-auPR=1.0000  macro-F1=0.9976  | Wang auPR=0.9617
+
+=== fold 3: train 217,388 cells / 83 donors; test 55,299 cells / 21 donors (4763s)
+         full_lr k=3000  macro-auPR=0.9998  macro-F1=0.9944  | Wang auPR=0.9668
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+             hvg k=  10  macro-auPR=0.5172  macro-F1=0.4897  | Wang auPR=0.3705
+              de k=  10  macro-auPR=0.9546  macro-F1=0.9090  | Wang auPR=0.7873
+          random k=  10  macro-auPR=0.1618  macro-F1=0.1258  | Wang auPR=0.1248
+          random k=  10  macro-auPR=0.2574  macro-F1=0.2500  | Wang auPR=0.1451
+          random k=  10  macro-auPR=0.2973  macro-F1=0.2830  | Wang auPR=0.2041
+             hvg k=  25  macro-auPR=0.8031  macro-F1=0.7643  | Wang auPR=0.6330
+              de k=  25  macro-auPR=0.9951  macro-F1=0.9743  | Wang auPR=0.8970
+          random k=  25  macro-auPR=0.4409  macro-F1=0.4248  | Wang auPR=0.2610
+          random k=  25  macro-auPR=0.4591  macro-F1=0.4417  | Wang auPR=0.3022
+          random k=  25  macro-auPR=0.5358  macro-F1=0.4993  | Wang auPR=0.3203
+             hvg k=  50  macro-auPR=0.9444  macro-F1=0.9039  | Wang auPR=0.8617
+              de k=  50  macro-auPR=0.9984  macro-F1=0.9874  | Wang auPR=0.9446
+          random k=  50  macro-auPR=0.7576  macro-F1=0.6930  | Wang auPR=0.5596
+          random k=  50  macro-auPR=0.6360  macro-F1=0.5858  | Wang auPR=0.4238
+          random k=  50  macro-auPR=0.4804  macro-F1=0.4758  | Wang auPR=0.3092
+             hvg k= 100  macro-auPR=0.9968  macro-F1=0.9856  | Wang auPR=0.9560
+              de k= 100  macro-auPR=0.9995  macro-F1=0.9937  | Wang auPR=0.9629
+          random k= 100  macro-auPR=0.8999  macro-F1=0.8330  | Wang auPR=0.7356
+          random k= 100  macro-auPR=0.9520  macro-F1=0.8954  | Wang auPR=0.7609
+          random k= 100  macro-auPR=0.7709  macro-F1=0.7086  | Wang auPR=0.5057
+             hvg k= 200  macro-auPR=0.9994  macro-F1=0.9923  | Wang auPR=0.9669
+              de k= 200  macro-auPR=0.9997  macro-F1=0.9950  | Wang auPR=0.9637
+          random k= 200  macro-auPR=0.9833  macro-F1=0.9464  | Wang auPR=0.8532
+          random k= 200  macro-auPR=0.9831  macro-F1=0.9441  | Wang auPR=0.8260
+          random k= 200  macro-auPR=0.9683  macro-F1=0.9165  | Wang auPR=0.7965
+  training concrete k=10 seed=0
+  ep   0 T=1.582 cls=0.337 acc=0.895 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.225 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.203 acc=0.934 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.190 acc=0.940 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.184 acc=0.941 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.183 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.181 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9655  macro-F1=0.9143  | Wang auPR=0.8151
+        concrete k=  10  macro-auPR=0.9533  macro-F1=0.9042  | Wang auPR=0.7887
+  training concrete k=10 seed=1
+  ep   0 T=1.582 cls=0.353 acc=0.894 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.200 acc=0.936 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.163 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.152 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.150 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.148 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.145 acc=0.954 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9773  macro-F1=0.9364  | Wang auPR=0.8193
+        concrete k=  10  macro-auPR=0.9689  macro-F1=0.9252  | Wang auPR=0.8029
+  training concrete k=10 seed=2
+  ep   0 T=1.582 cls=0.344 acc=0.891 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.237 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.222 acc=0.926 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.222 acc=0.927 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.221 acc=0.926 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.214 acc=0.929 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.212 acc=0.930 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9577  macro-F1=0.9032  | Wang auPR=0.8003
+        concrete k=  10  macro-auPR=0.9487  macro-F1=0.8982  | Wang auPR=0.7908
+  training concrete_deinit k=10 seed=0
+  ep   0 T=1.582 cls=0.254 acc=0.925 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.161 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.156 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.148 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.145 acc=0.954 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.146 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.144 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9802  macro-F1=0.9359  | Wang auPR=0.8267
+  concrete_deinit k=  10  macro-auPR=0.9728  macro-F1=0.9305  | Wang auPR=0.8074
+  training concrete_deinit k=10 seed=1
+  ep   0 T=1.582 cls=0.256 acc=0.925 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.165 acc=0.947 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.156 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.150 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.149 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.147 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.145 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9805  macro-F1=0.9412  | Wang auPR=0.8165
+  concrete_deinit k=  10  macro-auPR=0.9718  macro-F1=0.9319  | Wang auPR=0.8154
+  training concrete_deinit k=10 seed=2
+  ep   0 T=1.582 cls=0.265 acc=0.920 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.147 acc=0.952 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.145 acc=0.955 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.143 acc=0.955 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.138 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.137 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.135 acc=0.958 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9806  macro-F1=0.9418  | Wang auPR=0.8422
+  concrete_deinit k=  10  macro-auPR=0.9734  macro-F1=0.9285  | Wang auPR=0.8335
+  training concrete k=25 seed=0
+  ep   0 T=1.582 cls=0.264 acc=0.922 adv=0.000 adv_acc=0.000 unique=24
+  ep   5 T=0.487 cls=0.052 acc=0.985 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.040 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.035 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.033 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9973  macro-F1=0.9824  | Wang auPR=0.8925
+        concrete k=  25  macro-auPR=0.9963  macro-F1=0.9800  | Wang auPR=0.8995
+  training concrete k=25 seed=1
+  ep   0 T=1.582 cls=0.267 acc=0.918 adv=0.000 adv_acc=0.000 unique=18
+  ep   5 T=0.487 cls=0.045 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.038 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.032 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9970  macro-F1=0.9821  | Wang auPR=0.8906
+        concrete k=  25  macro-auPR=0.9963  macro-F1=0.9807  | Wang auPR=0.9116
+  training concrete k=25 seed=2
+  ep   0 T=1.582 cls=0.251 acc=0.927 adv=0.000 adv_acc=0.000 unique=24
+  ep   5 T=0.487 cls=0.049 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.040 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.035 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.032 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9976  macro-F1=0.9835  | Wang auPR=0.9012
+        concrete k=  25  macro-auPR=0.9965  macro-F1=0.9810  | Wang auPR=0.9317
+  training concrete_deinit k=25 seed=0
+  ep   0 T=1.582 cls=0.135 acc=0.967 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.039 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.025 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.023 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9975  macro-F1=0.9841  | Wang auPR=0.8906
+  concrete_deinit k=  25  macro-auPR=0.9968  macro-F1=0.9813  | Wang auPR=0.9082
+  training concrete_deinit k=25 seed=1
+  ep   0 T=1.582 cls=0.141 acc=0.965 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.044 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.037 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.032 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.025 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9972  macro-F1=0.9821  | Wang auPR=0.8883
+  concrete_deinit k=  25  macro-auPR=0.9963  macro-F1=0.9776  | Wang auPR=0.9047
+  training concrete_deinit k=25 seed=2
+  ep   0 T=1.582 cls=0.136 acc=0.967 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.042 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.034 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.024 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9979  macro-F1=0.9852  | Wang auPR=0.8837
+  concrete_deinit k=  25  macro-auPR=0.9973  macro-F1=0.9822  | Wang auPR=0.9150
+  training concrete k=50 seed=0
+  ep   0 T=1.582 cls=0.217 acc=0.938 adv=0.000 adv_acc=0.000 unique=40
+  ep   5 T=0.487 cls=0.023 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.016 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9991  macro-F1=0.9913  | Wang auPR=0.9162
+        concrete k=  50  macro-auPR=0.9990  macro-F1=0.9907  | Wang auPR=0.9373
+  training concrete k=50 seed=1
+  ep   0 T=1.582 cls=0.221 acc=0.936 adv=0.000 adv_acc=0.000 unique=35
+  ep   5 T=0.487 cls=0.020 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9993  macro-F1=0.9906  | Wang auPR=0.9280
+        concrete k=  50  macro-auPR=0.9993  macro-F1=0.9925  | Wang auPR=0.9504
+  training concrete k=50 seed=2
+  ep   0 T=1.582 cls=0.221 acc=0.939 adv=0.000 adv_acc=0.000 unique=39
+  ep   5 T=0.487 cls=0.021 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9991  macro-F1=0.9921  | Wang auPR=0.9257
+        concrete k=  50  macro-auPR=0.9989  macro-F1=0.9913  | Wang auPR=0.9553
+  training concrete_deinit k=50 seed=0
+  ep   0 T=1.582 cls=0.108 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9991  macro-F1=0.9916  | Wang auPR=0.9296
+  concrete_deinit k=  50  macro-auPR=0.9990  macro-F1=0.9909  | Wang auPR=0.9480
+  training concrete_deinit k=50 seed=1
+  ep   0 T=1.582 cls=0.107 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.017 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9992  macro-F1=0.9917  | Wang auPR=0.9304
+  concrete_deinit k=  50  macro-auPR=0.9989  macro-F1=0.9903  | Wang auPR=0.9503
+  training concrete_deinit k=50 seed=2
+  ep   0 T=1.582 cls=0.104 acc=0.979 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.016 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9993  macro-F1=0.9913  | Wang auPR=0.9226
+  concrete_deinit k=  50  macro-auPR=0.9991  macro-F1=0.9915  | Wang auPR=0.9493
+  training concrete k=100 seed=0
+  ep   0 T=1.582 cls=0.182 acc=0.950 adv=0.000 adv_acc=0.000 unique=65
+  ep   5 T=0.487 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9997  macro-F1=0.9952  | Wang auPR=0.9441
+        concrete k= 100  macro-auPR=0.9997  macro-F1=0.9943  | Wang auPR=0.9558
+  training concrete k=100 seed=1
+  ep   0 T=1.582 cls=0.183 acc=0.952 adv=0.000 adv_acc=0.000 unique=67
+  ep   5 T=0.487 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9997  macro-F1=0.9946  | Wang auPR=0.9460
+        concrete k= 100  macro-auPR=0.9996  macro-F1=0.9939  | Wang auPR=0.9587
+  training concrete k=100 seed=2
+  ep   0 T=1.582 cls=0.187 acc=0.950 adv=0.000 adv_acc=0.000 unique=63
+  ep   5 T=0.487 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9997  macro-F1=0.9943  | Wang auPR=0.9342
+        concrete k= 100  macro-auPR=0.9997  macro-F1=0.9943  | Wang auPR=0.9535
+  training concrete_deinit k=100 seed=0
+  ep   0 T=1.582 cls=0.077 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9994  macro-F1=0.9943  | Wang auPR=0.9532
+  concrete_deinit k= 100  macro-auPR=0.9995  macro-F1=0.9940  | Wang auPR=0.9626
+  training concrete_deinit k=100 seed=1
+  ep   0 T=1.582 cls=0.079 acc=0.987 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9994  macro-F1=0.9943  | Wang auPR=0.9506
+  concrete_deinit k= 100  macro-auPR=0.9995  macro-F1=0.9935  | Wang auPR=0.9614
+  training concrete_deinit k=100 seed=2
+  ep   0 T=1.582 cls=0.081 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9995  macro-F1=0.9947  | Wang auPR=0.9546
+  concrete_deinit k= 100  macro-auPR=0.9995  macro-F1=0.9940  | Wang auPR=0.9624
+  training concrete k=200 seed=0
+  ep   0 T=1.582 cls=0.162 acc=0.959 adv=0.000 adv_acc=0.000 unique=115
+  ep   5 T=0.487 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=199
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9997  macro-F1=0.9953  | Wang auPR=0.9528
+        concrete k= 200  macro-auPR=0.9997  macro-F1=0.9948  | Wang auPR=0.9643
+  training concrete k=200 seed=1
+  ep   0 T=1.582 cls=0.156 acc=0.959 adv=0.000 adv_acc=0.000 unique=99
+  ep   5 T=0.487 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9953  | Wang auPR=0.9524
+        concrete k= 200  macro-auPR=0.9997  macro-F1=0.9953  | Wang auPR=0.9647
+  training concrete k=200 seed=2
+  ep   0 T=1.582 cls=0.167 acc=0.956 adv=0.000 adv_acc=0.000 unique=105
+  ep   5 T=0.487 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9996  macro-F1=0.9949  | Wang auPR=0.9499
+        concrete k= 200  macro-auPR=0.9997  macro-F1=0.9945  | Wang auPR=0.9583
+  training concrete_deinit k=200 seed=0
+  ep   0 T=1.582 cls=0.070 acc=0.989 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9997  macro-F1=0.9966  | Wang auPR=0.9540
+  concrete_deinit k= 200  macro-auPR=0.9997  macro-F1=0.9950  | Wang auPR=0.9637
+  training concrete_deinit k=200 seed=1
+  ep   0 T=1.582 cls=0.070 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9998  macro-F1=0.9967  | Wang auPR=0.9576
+  concrete_deinit k= 200  macro-auPR=0.9997  macro-F1=0.9953  | Wang auPR=0.9639
+  training concrete_deinit k=200 seed=2
+  ep   0 T=1.582 cls=0.072 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9997  macro-F1=0.9968  | Wang auPR=0.9490
+  concrete_deinit k= 200  macro-auPR=0.9997  macro-F1=0.9950  | Wang auPR=0.9637
+
+=== fold 4: train 219,562 cells / 83 donors; test 53,125 cells / 21 donors (6352s)
+         full_lr k=3000  macro-auPR=1.0000  macro-F1=0.9992  | Wang auPR=0.9677
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+             hvg k=  10  macro-auPR=0.5100  macro-F1=0.4861  | Wang auPR=0.3699
+              de k=  10  macro-auPR=0.9590  macro-F1=0.9070  | Wang auPR=0.7892
+          random k=  10  macro-auPR=0.2481  macro-F1=0.2223  | Wang auPR=0.1879
+          random k=  10  macro-auPR=0.2390  macro-F1=0.1937  | Wang auPR=0.1943
+          random k=  10  macro-auPR=0.3100  macro-F1=0.2943  | Wang auPR=0.2424
+             hvg k=  25  macro-auPR=0.8387  macro-F1=0.8001  | Wang auPR=0.6467
+              de k=  25  macro-auPR=0.9963  macro-F1=0.9738  | Wang auPR=0.8970
+          random k=  25  macro-auPR=0.5466  macro-F1=0.5014  | Wang auPR=0.3828
+          random k=  25  macro-auPR=0.2596  macro-F1=0.2339  | Wang auPR=0.1768
+          random k=  25  macro-auPR=0.3338  macro-F1=0.3324  | Wang auPR=0.2354
+             hvg k=  50  macro-auPR=0.9817  macro-F1=0.9508  | Wang auPR=0.9133
+              de k=  50  macro-auPR=0.9990  macro-F1=0.9887  | Wang auPR=0.9397
+          random k=  50  macro-auPR=0.7824  macro-F1=0.7233  | Wang auPR=0.5802
+          random k=  50  macro-auPR=0.6346  macro-F1=0.5927  | Wang auPR=0.4306
+          random k=  50  macro-auPR=0.6419  macro-F1=0.5947  | Wang auPR=0.4294
+             hvg k= 100  macro-auPR=0.9985  macro-F1=0.9882  | Wang auPR=0.9619
+              de k= 100  macro-auPR=0.9999  macro-F1=0.9968  | Wang auPR=0.9615
+          random k= 100  macro-auPR=0.8668  macro-F1=0.7958  | Wang auPR=0.6259
+          random k= 100  macro-auPR=0.8620  macro-F1=0.7881  | Wang auPR=0.6544
+          random k= 100  macro-auPR=0.8906  macro-F1=0.8231  | Wang auPR=0.6434
+             hvg k= 200  macro-auPR=0.9997  macro-F1=0.9971  | Wang auPR=0.9645
+              de k= 200  macro-auPR=1.0000  macro-F1=0.9981  | Wang auPR=0.9608
+          random k= 200  macro-auPR=0.9920  macro-F1=0.9624  | Wang auPR=0.8839
+          random k= 200  macro-auPR=0.9889  macro-F1=0.9514  | Wang auPR=0.8442
+          random k= 200  macro-auPR=0.9889  macro-F1=0.9578  | Wang auPR=0.8921
+  training concrete k=10 seed=0
+  ep   0 T=1.582 cls=0.333 acc=0.901 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.253 acc=0.913 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.217 acc=0.927 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.196 acc=0.933 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.192 acc=0.934 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.190 acc=0.934 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.189 acc=0.935 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9778  macro-F1=0.9038  | Wang auPR=0.8346
+        concrete k=  10  macro-auPR=0.9685  macro-F1=0.9178  | Wang auPR=0.8010
+  training concrete k=10 seed=1
+  ep   0 T=1.582 cls=0.325 acc=0.902 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.235 acc=0.919 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.206 acc=0.927 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.201 acc=0.928 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.195 acc=0.930 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.197 acc=0.929 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.192 acc=0.931 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9769  macro-F1=0.9105  | Wang auPR=0.8337
+        concrete k=  10  macro-auPR=0.9641  macro-F1=0.9146  | Wang auPR=0.8128
+  training concrete k=10 seed=2
+  ep   0 T=1.582 cls=0.342 acc=0.892 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.260 acc=0.912 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.256 acc=0.911 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.248 acc=0.916 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.244 acc=0.916 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.244 acc=0.917 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.239 acc=0.918 adv=0.000 adv_acc=0.000 unique=10
+    concrete_mlp k=  10  macro-auPR=0.9690  macro-F1=0.9044  | Wang auPR=0.8031
+        concrete k=  10  macro-auPR=0.9592  macro-F1=0.9070  | Wang auPR=0.8033
+  training concrete_deinit k=10 seed=0
+  ep   0 T=1.582 cls=0.258 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.167 acc=0.948 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.155 acc=0.953 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.150 acc=0.955 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.150 acc=0.955 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.148 acc=0.956 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.143 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9836  macro-F1=0.9324  | Wang auPR=0.8330
+  concrete_deinit k=  10  macro-auPR=0.9763  macro-F1=0.9349  | Wang auPR=0.7979
+  training concrete_deinit k=10 seed=1
+  ep   0 T=1.582 cls=0.251 acc=0.927 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.161 acc=0.950 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.152 acc=0.954 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.146 acc=0.956 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.145 acc=0.956 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.140 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.140 acc=0.957 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9865  macro-F1=0.9367  | Wang auPR=0.8268
+  concrete_deinit k=  10  macro-auPR=0.9785  macro-F1=0.9387  | Wang auPR=0.7915
+  training concrete_deinit k=10 seed=2
+  ep   0 T=1.582 cls=0.258 acc=0.924 adv=0.000 adv_acc=0.000 unique=10
+  ep   5 T=0.487 cls=0.180 acc=0.941 adv=0.000 adv_acc=0.000 unique=10
+  ep  10 T=0.150 cls=0.174 acc=0.942 adv=0.000 adv_acc=0.000 unique=10
+  ep  15 T=0.046 cls=0.169 acc=0.944 adv=0.000 adv_acc=0.000 unique=10
+  ep  20 T=0.014 cls=0.167 acc=0.945 adv=0.000 adv_acc=0.000 unique=10
+  ep  25 T=0.010 cls=0.167 acc=0.945 adv=0.000 adv_acc=0.000 unique=10
+  ep  29 T=0.010 cls=0.163 acc=0.946 adv=0.000 adv_acc=0.000 unique=10
+  concrete_deinit_mlp k=  10  macro-auPR=0.9807  macro-F1=0.9193  | Wang auPR=0.8116
+  concrete_deinit k=  10  macro-auPR=0.9718  macro-F1=0.9266  | Wang auPR=0.7776
+  training concrete k=25 seed=0
+  ep   0 T=1.582 cls=0.253 acc=0.925 adv=0.000 adv_acc=0.000 unique=23
+  ep   5 T=0.487 cls=0.049 acc=0.986 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.040 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.035 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9983  macro-F1=0.9788  | Wang auPR=0.8974
+        concrete k=  25  macro-auPR=0.9980  macro-F1=0.9833  | Wang auPR=0.8883
+  training concrete k=25 seed=1
+  ep   0 T=1.582 cls=0.253 acc=0.926 adv=0.000 adv_acc=0.000 unique=24
+  ep   5 T=0.487 cls=0.053 acc=0.985 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.040 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.036 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.031 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9824  | Wang auPR=0.9291
+        concrete k=  25  macro-auPR=0.9981  macro-F1=0.9843  | Wang auPR=0.9274
+  training concrete k=25 seed=2
+  ep   0 T=1.582 cls=0.261 acc=0.922 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.054 acc=0.985 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.043 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.039 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.036 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9979  macro-F1=0.9739  | Wang auPR=0.9003
+        concrete k=  25  macro-auPR=0.9970  macro-F1=0.9806  | Wang auPR=0.8927
+  training concrete_deinit k=25 seed=0
+  ep   0 T=1.582 cls=0.136 acc=0.966 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.042 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.037 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.027 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9820  | Wang auPR=0.9214
+  concrete_deinit k=  25  macro-auPR=0.9981  macro-F1=0.9840  | Wang auPR=0.9212
+  training concrete_deinit k=25 seed=1
+  ep   0 T=1.582 cls=0.142 acc=0.964 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.040 acc=0.988 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.029 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.023 acc=0.993 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.022 acc=0.993 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9844  | Wang auPR=0.9311
+  concrete_deinit k=  25  macro-auPR=0.9984  macro-F1=0.9860  | Wang auPR=0.9194
+  training concrete_deinit k=25 seed=2
+  ep   0 T=1.582 cls=0.141 acc=0.966 adv=0.000 adv_acc=0.000 unique=25
+  ep   5 T=0.487 cls=0.043 acc=0.987 adv=0.000 adv_acc=0.000 unique=25
+  ep  10 T=0.150 cls=0.036 acc=0.989 adv=0.000 adv_acc=0.000 unique=25
+  ep  15 T=0.046 cls=0.033 acc=0.990 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.014 cls=0.030 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  25 T=0.010 cls=0.028 acc=0.991 adv=0.000 adv_acc=0.000 unique=25
+  ep  29 T=0.010 cls=0.026 acc=0.992 adv=0.000 adv_acc=0.000 unique=25
+  concrete_deinit_mlp k=  25  macro-auPR=0.9989  macro-F1=0.9817  | Wang auPR=0.9151
+  concrete_deinit k=  25  macro-auPR=0.9978  macro-F1=0.9837  | Wang auPR=0.9253
+  training concrete k=50 seed=0
+  ep   0 T=1.582 cls=0.214 acc=0.940 adv=0.000 adv_acc=0.000 unique=46
+  ep   5 T=0.487 cls=0.024 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.012 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9998  macro-F1=0.9935  | Wang auPR=0.9383
+        concrete k=  50  macro-auPR=0.9996  macro-F1=0.9943  | Wang auPR=0.9410
+  training concrete k=50 seed=1
+  ep   0 T=1.582 cls=0.224 acc=0.937 adv=0.000 adv_acc=0.000 unique=38
+  ep   5 T=0.487 cls=0.023 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.015 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9997  macro-F1=0.9914  | Wang auPR=0.9348
+        concrete k=  50  macro-auPR=0.9996  macro-F1=0.9933  | Wang auPR=0.9447
+  training concrete k=50 seed=2
+  ep   0 T=1.582 cls=0.219 acc=0.940 adv=0.000 adv_acc=0.000 unique=44
+  ep   5 T=0.487 cls=0.023 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.016 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9996  macro-F1=0.9919  | Wang auPR=0.9278
+        concrete k=  50  macro-auPR=0.9996  macro-F1=0.9937  | Wang auPR=0.9391
+  training concrete_deinit k=50 seed=0
+  ep   0 T=1.582 cls=0.110 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.017 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.011 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.008 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9996  macro-F1=0.9903  | Wang auPR=0.9398
+  concrete_deinit k=  50  macro-auPR=0.9995  macro-F1=0.9921  | Wang auPR=0.9471
+  training concrete_deinit k=50 seed=1
+  ep   0 T=1.582 cls=0.107 acc=0.977 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.017 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9997  macro-F1=0.9936  | Wang auPR=0.9413
+  concrete_deinit k=  50  macro-auPR=0.9997  macro-F1=0.9932  | Wang auPR=0.9468
+  training concrete_deinit k=50 seed=2
+  ep   0 T=1.582 cls=0.104 acc=0.979 adv=0.000 adv_acc=0.000 unique=50
+  ep   5 T=0.487 cls=0.017 acc=0.995 adv=0.000 adv_acc=0.000 unique=50
+  ep  10 T=0.150 cls=0.012 acc=0.996 adv=0.000 adv_acc=0.000 unique=50
+  ep  15 T=0.046 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.014 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  25 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  ep  29 T=0.010 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=50
+  concrete_deinit_mlp k=  50  macro-auPR=0.9996  macro-F1=0.9929  | Wang auPR=0.9420
+  concrete_deinit k=  50  macro-auPR=0.9996  macro-F1=0.9938  | Wang auPR=0.9493
+  training concrete k=100 seed=0
+  ep   0 T=1.582 cls=0.185 acc=0.948 adv=0.000 adv_acc=0.000 unique=70
+  ep   5 T=0.487 cls=0.014 acc=0.996 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.008 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9971  | Wang auPR=0.9489
+        concrete k= 100  macro-auPR=0.9999  macro-F1=0.9975  | Wang auPR=0.9545
+  training concrete k=100 seed=1
+  ep   0 T=1.582 cls=0.183 acc=0.950 adv=0.000 adv_acc=0.000 unique=67
+  ep   5 T=0.487 cls=0.013 acc=0.996 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.005 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9969  | Wang auPR=0.9544
+        concrete k= 100  macro-auPR=0.9999  macro-F1=0.9977  | Wang auPR=0.9648
+  training concrete k=100 seed=2
+  ep   0 T=1.582 cls=0.189 acc=0.949 adv=0.000 adv_acc=0.000 unique=72
+  ep   5 T=0.487 cls=0.013 acc=0.997 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+    concrete_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9973  | Wang auPR=0.9509
+        concrete k= 100  macro-auPR=1.0000  macro-F1=0.9977  | Wang auPR=0.9656
+  training concrete_deinit k=100 seed=0
+  ep   0 T=1.582 cls=0.080 acc=0.985 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9972  | Wang auPR=0.9608
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9975  | Wang auPR=0.9595
+  training concrete_deinit k=100 seed=1
+  ep   0 T=1.582 cls=0.082 acc=0.986 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.006 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.001 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9998  macro-F1=0.9956  | Wang auPR=0.9565
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9975  | Wang auPR=0.9585
+  training concrete_deinit k=100 seed=2
+  ep   0 T=1.582 cls=0.082 acc=0.985 adv=0.000 adv_acc=0.000 unique=100
+  ep   5 T=0.487 cls=0.007 acc=0.998 adv=0.000 adv_acc=0.000 unique=100
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  20 T=0.014 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=100
+  ep  25 T=0.010 cls=0.002 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=100
+  concrete_deinit_mlp k= 100  macro-auPR=0.9999  macro-F1=0.9964  | Wang auPR=0.9578
+  concrete_deinit k= 100  macro-auPR=0.9999  macro-F1=0.9974  | Wang auPR=0.9613
+  training concrete k=200 seed=0
+  ep   0 T=1.582 cls=0.158 acc=0.961 adv=0.000 adv_acc=0.000 unique=103
+  ep   5 T=0.487 cls=0.009 acc=0.998 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9979  | Wang auPR=0.9537
+        concrete k= 200  macro-auPR=1.0000  macro-F1=0.9986  | Wang auPR=0.9673
+  training concrete k=200 seed=1
+  ep   0 T=1.582 cls=0.153 acc=0.960 adv=0.000 adv_acc=0.000 unique=99
+  ep   5 T=0.487 cls=0.009 acc=0.997 adv=0.000 adv_acc=0.000 unique=199
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9977  | Wang auPR=0.9542
+        concrete k= 200  macro-auPR=1.0000  macro-F1=0.9985  | Wang auPR=0.9604
+  training concrete k=200 seed=2
+  ep   0 T=1.582 cls=0.162 acc=0.959 adv=0.000 adv_acc=0.000 unique=106
+  ep   5 T=0.487 cls=0.010 acc=0.997 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.004 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.002 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+    concrete_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9975  | Wang auPR=0.9479
+        concrete k= 200  macro-auPR=1.0000  macro-F1=0.9987  | Wang auPR=0.9628
+  training concrete_deinit k=200 seed=0
+  ep   0 T=1.582 cls=0.068 acc=0.990 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=1.0000  macro-F1=0.9978  | Wang auPR=0.9581
+  concrete_deinit k= 200  macro-auPR=1.0000  macro-F1=0.9981  | Wang auPR=0.9608
+  training concrete_deinit k=200 seed=1
+  ep   0 T=1.582 cls=0.073 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=0.9999  macro-F1=0.9975  | Wang auPR=0.9614
+  concrete_deinit k= 200  macro-auPR=1.0000  macro-F1=0.9983  | Wang auPR=0.9610
+  training concrete_deinit k=200 seed=2
+  ep   0 T=1.582 cls=0.072 acc=0.988 adv=0.000 adv_acc=0.000 unique=200
+  ep   5 T=0.487 cls=0.003 acc=0.999 adv=0.000 adv_acc=0.000 unique=200
+  ep  10 T=0.150 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  15 T=0.046 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  20 T=0.014 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  25 T=0.010 cls=0.000 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  ep  29 T=0.010 cls=0.001 acc=1.000 adv=0.000 adv_acc=0.000 unique=200
+  concrete_deinit_mlp k= 200  macro-auPR=1.0000  macro-F1=0.9980  | Wang auPR=0.9603
+  concrete_deinit k= 200  macro-auPR=1.0000  macro-F1=0.9981  | Wang auPR=0.9608
+
+                                         macro_auprc         macro_f1         balanced_acc        
+                                               mean     std     mean     std         mean     std
+split          method              k                                                             
+heldout_donors concrete            10        0.9663  0.0082   0.9209  0.0122       0.9167  0.0156
+                                   25        0.9973  0.0012   0.9834  0.0030       0.9824  0.0037
+                                   50        0.9993  0.0004   0.9930  0.0015       0.9923  0.0022
+                                   100       0.9997  0.0002   0.9958  0.0016       0.9950  0.0021
+                                   200       0.9998  0.0002   0.9967  0.0018       0.9959  0.0024
+               concrete_deinit     10        0.9759  0.0041   0.9344  0.0050       0.9336  0.0071
+                                   25        0.9973  0.0013   0.9830  0.0031       0.9817  0.0044
+                                   50        0.9993  0.0005   0.9927  0.0018       0.9920  0.0025
+                                   100       0.9997  0.0002   0.9957  0.0018       0.9949  0.0025
+                                   200       0.9998  0.0001   0.9966  0.0016       0.9960  0.0022
+               concrete_deinit_mlp 10        0.9836  0.0036   0.9379  0.0086       0.9518  0.0058
+                                   25        0.9982  0.0010   0.9849  0.0030       0.9875  0.0032
+                                   50        0.9994  0.0003   0.9929  0.0018       0.9934  0.0024
+                                   100       0.9997  0.0002   0.9955  0.0013       0.9957  0.0018
+                                   200       0.9998  0.0002   0.9969  0.0011       0.9969  0.0013
+               concrete_mlp        10        0.9761  0.0077   0.9229  0.0145       0.9382  0.0124
+                                   25        0.9980  0.0010   0.9832  0.0042       0.9872  0.0032
+                                   50        0.9994  0.0004   0.9926  0.0018       0.9939  0.0018
+                                   100       0.9997  0.0002   0.9957  0.0014       0.9958  0.0016
+                                   200       0.9998  0.0001   0.9965  0.0013       0.9964  0.0018
+               de                  10        0.9602  0.0065   0.9130  0.0076       0.9108  0.0077
+                                   25        0.9961  0.0014   0.9775  0.0037       0.9770  0.0046
+                                   50        0.9988  0.0006   0.9896  0.0020       0.9892  0.0028
+                                   100       0.9997  0.0003   0.9955  0.0018       0.9945  0.0025
+                                   200       0.9998  0.0002   0.9966  0.0018       0.9959  0.0024
+               full_lr             3000      0.9999  0.0001   0.9974  0.0020       0.9967  0.0026
+               hvg                 10        0.5148  0.0051   0.4885  0.0048       0.5152  0.0057
+                                   25        0.8085  0.0182   0.7709  0.0175       0.7628  0.0166
+                                   50        0.9641  0.0198   0.9279  0.0255       0.9254  0.0257
+                                   100       0.9977  0.0007   0.9873  0.0015       0.9855  0.0020
+                                   200       0.9996  0.0003   0.9948  0.0023       0.9939  0.0030
+               random              10        0.2565  0.0581   0.2336  0.0683       0.2633  0.0573
+                                   25        0.4397  0.1112   0.4112  0.1037       0.4132  0.0946
+                                   50        0.6807  0.0830   0.6298  0.0684       0.6181  0.0677
+                                   100       0.8816  0.0674   0.8145  0.0663       0.8059  0.0694
+                                   200       0.9835  0.0061   0.9459  0.0119       0.9433  0.0133
+wang2022       concrete            10        0.8045  0.0241   0.7518  0.0232       0.7688  0.0183
+                                   25        0.9152  0.0137   0.8748  0.0159       0.8507  0.0162
+                                   50        0.9466  0.0064   0.9097  0.0055       0.8706  0.0080
+                                   100       0.9612  0.0048   0.9174  0.0069       0.8724  0.0088
+                                   200       0.9635  0.0027   0.9157  0.0044       0.8683  0.0063
+               concrete_deinit     10        0.8018  0.0168   0.7405  0.0254       0.7678  0.0187
+                                   25        0.9177  0.0102   0.8744  0.0092       0.8452  0.0138
+                                   50        0.9503  0.0039   0.9097  0.0040       0.8707  0.0072
+                                   100       0.9616  0.0019   0.9156  0.0029       0.8694  0.0047
+                                   200       0.9626  0.0013   0.9160  0.0023       0.8681  0.0035
+               concrete_deinit_mlp 10        0.8248  0.0106   0.7594  0.0279       0.7875  0.0166
+                                   25        0.9049  0.0154   0.8657  0.0114       0.8507  0.0200
+                                   50        0.9375  0.0074   0.9047  0.0067       0.8696  0.0123
+                                   100       0.9565  0.0035   0.9205  0.0048       0.8829  0.0082
+                                   200       0.9565  0.0035   0.9216  0.0064       0.8821  0.0101
+               concrete_mlp        10        0.8225  0.0175   0.7450  0.0262       0.7845  0.0157
+                                   25        0.9086  0.0114   0.8696  0.0109       0.8643  0.0146
+                                   50        0.9305  0.0055   0.9019  0.0052       0.8718  0.0073
+                                   100       0.9488  0.0069   0.9160  0.0077       0.8800  0.0112
+                                   200       0.9564  0.0055   0.9227  0.0073       0.8857  0.0101
+               de                  10        0.7858  0.0093   0.7143  0.0115       0.7829  0.0047
+                                   25        0.9006  0.0072   0.8503  0.0078       0.8259  0.0069
+                                   50        0.9431  0.0020   0.8957  0.0016       0.8629  0.0053
+                                   100       0.9625  0.0006   0.9163  0.0039       0.8703  0.0059
+                                   200       0.9625  0.0013   0.9160  0.0023       0.8681  0.0035
+               full_lr             3000      0.9673  0.0007   0.9209  0.0013       0.8715  0.0019
+               hvg                 10        0.3704  0.0008   0.2972  0.0006       0.4332  0.0014
+                                   25        0.6346  0.0093   0.5926  0.0110       0.6581  0.0110
+                                   50        0.8871  0.0253   0.8313  0.0172       0.8513  0.0299
+                                   100       0.9576  0.0026   0.9197  0.0049       0.9120  0.0057
+                                   200       0.9657  0.0011   0.9376  0.0011       0.9072  0.0040
+               random              10        0.1822  0.0323   0.1665  0.0620       0.2244  0.0401
+                                   25        0.2766  0.0689   0.2693  0.0727       0.3317  0.0687
+                                   50        0.4456  0.0695   0.4188  0.0568       0.4972  0.0572
+                                   100       0.6607  0.0717   0.5978  0.0615       0.6548  0.0526
+                                   200       0.8448  0.0257   0.7820  0.0307       0.7898  0.0244
+
+pooled OOF (donor-bootstrap 95% CI):
+              method    k seed  pooled_macro_auprc  ci_lo  ci_hi
+            full_lr 3000                   0.9999 0.9998 1.0000
+                hvg   10                   0.5177 0.5028 0.5275
+                 de   10                   0.9600 0.9526 0.9661
+             random   10   s0              0.2741    NaN    NaN
+             random   10   s1              0.2760    NaN    NaN
+             random   10   s2              0.3086    NaN    NaN
+                hvg   25                   0.8117 0.8020 0.8214
+                 de   25                   0.9959 0.9940 0.9972
+             random   25   s0              0.5599    NaN    NaN
+             random   25   s1              0.3901    NaN    NaN
+             random   25   s2              0.4559    NaN    NaN
+                hvg   50                   0.9675 0.9620 0.9721
+                 de   50                   0.9987 0.9980 0.9993
+             random   50   s0              0.7509    NaN    NaN
+             random   50   s1              0.7128    NaN    NaN
+             random   50   s2              0.6451    NaN    NaN
+                hvg  100                   0.9976 0.9963 0.9986
+                 de  100                   0.9997 0.9994 0.9999
+             random  100   s0              0.9074    NaN    NaN
+             random  100   s1              0.9218    NaN    NaN
+             random  100   s2              0.8485    NaN    NaN
+                hvg  200                   0.9995 0.9992 0.9998
+                 de  200                   0.9998 0.9997 0.9999
+             random  200   s0              0.9827    NaN    NaN
+             random  200   s1              0.9868    NaN    NaN
+             random  200   s2              0.9831    NaN    NaN
+       concrete_mlp   10   s0              0.9789 0.9733 0.9833
+           concrete   10   s0              0.9707 0.9645 0.9757
+       concrete_mlp   10   s1              0.9785 0.9732 0.9832
+           concrete   10   s1              0.9691 0.9621 0.9745
+       concrete_mlp   10   s2              0.9756 0.9694 0.9801
+           concrete   10   s2              0.9656 0.9580 0.9713
+concrete_deinit_mlp   10   s0              0.9839 0.9792 0.9876
+    concrete_deinit   10   s0              0.9768 0.9710 0.9811
+concrete_deinit_mlp   10   s1              0.9844 0.9795 0.9885
+    concrete_deinit   10   s1              0.9769 0.9707 0.9816
+concrete_deinit_mlp   10   s2              0.9831 0.9784 0.9870
+    concrete_deinit   10   s2              0.9755 0.9702 0.9798
+       concrete_mlp   25   s0              0.9980 0.9969 0.9988
+           concrete   25   s0              0.9974 0.9960 0.9983
+       concrete_mlp   25   s1              0.9979 0.9967 0.9989
+           concrete   25   s1              0.9972 0.9957 0.9983
+       concrete_mlp   25   s2              0.9978 0.9963 0.9989
+           concrete   25   s2              0.9970 0.9954 0.9983
+concrete_deinit_mlp   25   s0              0.9982 0.9971 0.9990
+    concrete_deinit   25   s0              0.9973 0.9959 0.9983
+concrete_deinit_mlp   25   s1              0.9980 0.9968 0.9990
+    concrete_deinit   25   s1              0.9972 0.9957 0.9983
+concrete_deinit_mlp   25   s2              0.9981 0.9967 0.9991
+    concrete_deinit   25   s2              0.9970 0.9952 0.9983
+       concrete_mlp   50   s0              0.9994 0.9990 0.9997
+           concrete   50   s0              0.9993 0.9989 0.9996
+       concrete_mlp   50   s1              0.9995 0.9990 0.9998
+           concrete   50   s1              0.9994 0.9989 0.9997
+       concrete_mlp   50   s2              0.9994 0.9988 0.9996
+           concrete   50   s2              0.9992 0.9986 0.9996
+concrete_deinit_mlp   50   s0              0.9993 0.9987 0.9997
+    concrete_deinit   50   s0              0.9992 0.9986 0.9997
+concrete_deinit_mlp   50   s1              0.9994 0.9987 0.9997
+    concrete_deinit   50   s1              0.9992 0.9987 0.9996
+concrete_deinit_mlp   50   s2              0.9994 0.9989 0.9998
+    concrete_deinit   50   s2              0.9991 0.9985 0.9996
+       concrete_mlp  100   s0              0.9997 0.9995 0.9999
+           concrete  100   s0              0.9997 0.9995 0.9999
+       concrete_mlp  100   s1              0.9998 0.9995 0.9999
+           concrete  100   s1              0.9997 0.9995 0.9999
+       concrete_mlp  100   s2              0.9997 0.9994 0.9999
+           concrete  100   s2              0.9997 0.9995 0.9999
+concrete_deinit_mlp  100   s0              0.9997 0.9994 0.9999
+    concrete_deinit  100   s0              0.9997 0.9994 0.9999
+concrete_deinit_mlp  100   s1              0.9997 0.9994 0.9999
+    concrete_deinit  100   s1              0.9997 0.9994 0.9999
+concrete_deinit_mlp  100   s2              0.9997 0.9994 0.9999
+    concrete_deinit  100   s2              0.9997 0.9994 0.9999
+       concrete_mlp  200   s0              0.9998 0.9996 0.9999
+           concrete  200   s0              0.9998 0.9997 0.9999
+       concrete_mlp  200   s1              0.9998 0.9995 0.9999
+           concrete  200   s1              0.9998 0.9996 0.9999
+       concrete_mlp  200   s2              0.9997 0.9995 0.9999
+           concrete  200   s2              0.9998 0.9996 0.9999
+concrete_deinit_mlp  200   s0              0.9998 0.9997 0.9999
+    concrete_deinit  200   s0              0.9998 0.9997 0.9999
+concrete_deinit_mlp  200   s1              0.9997 0.9995 0.9999
+    concrete_deinit  200   s1              0.9998 0.9997 0.9999
+concrete_deinit_mlp  200   s2              0.9998 0.9996 0.9999
+    concrete_deinit  200   s2              0.9998 0.9997 0.9999
+done in 8102s -> /Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/results/major_donor_final

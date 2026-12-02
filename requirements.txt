@@ -14,3 +14,4 @@ scrublet==0.2.3
 torch==2.15.0
 umap-learn==0.5.12
 scikit-misc==0.5.3
+persist @ git+https://github.com/iancovert/persist@a16a496141f28e495493361a1a127bb340c6517f

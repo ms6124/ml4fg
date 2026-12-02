@@ -62,8 +62,9 @@ class ConcreteSelector(nn.Module):
         L = torch.randn(k, n_genes) * 0.01
         if init_cols is not None:
             # Warm start (e.g. from a DE panel): row j starts peaked on gene init_cols[j].
-            # With T0 = 2, a logit gap of 20 puts ~90% of each row's mass on its seed gene
-            # among ~3,000 genes, so training starts at the DE panel but can still move.
+            # At T0 = 2 among ~3,000 genes, a logit gap g puts e^(g/2) / (e^(g/2) + 3000) of the
+            # row's mass on its seed gene: g = 20 -> 88% (too sticky: the selector never left
+            # the DE panel), g = 16 -> 50%, g = 10 -> 5%.
             init_cols = np.asarray(init_cols)[:k]
             L[np.arange(len(init_cols)), torch.as_tensor(init_cols)] += init_scale
         self.logits = nn.Parameter(L)
@@ -137,6 +138,7 @@ class ConcreteConfig:
     seed: int = 0
     init_cols: list | None = None  # optional warm start: one gene column index per selector row
     init_scale: float = 20.0
+    min_steps: int = 0          # small tasks (RGC: ~16 steps/epoch) get extra epochs to reach this many steps
 
 
 def train_concrete(Z: np.ndarray, y: np.ndarray, donors: np.ndarray | None, n_classes: int,
@@ -166,10 +168,12 @@ def train_concrete(Z: np.ndarray, y: np.ndarray, donors: np.ndarray | None, n_cl
     dt = torch.from_numpy(d_codes.astype(np.int64)).to(dev) if use_adv else None
     n = len(Z)
     steps_per_epoch = math.ceil(n / cfg.batch_size)
-    total = cfg.epochs * steps_per_epoch
+    epochs = max(cfg.epochs, math.ceil(cfg.min_steps / steps_per_epoch))
+    log_every = max(log_every, epochs // 6)
+    total = epochs * steps_per_epoch
     step = 0
     history = []
-    for ep in range(cfg.epochs):
+    for ep in range(epochs):
         net.train()
         perm = torch.randperm(n, device=dev)
         agg = {"cls": 0.0, "adv": 0.0, "acc": 0.0, "adv_acc": 0.0}
@@ -201,7 +205,7 @@ def train_concrete(Z: np.ndarray, y: np.ndarray, donors: np.ndarray | None, n_cl
         rec = {k: v / steps_per_epoch for k, v in agg.items()}
         rec.update(epoch=ep, temperature=net.selector.temperature, n_unique=net.selector.n_unique_argmax())
         history.append(rec)
-        if ep % log_every == 0 or ep == cfg.epochs - 1:
+        if ep % log_every == 0 or ep == epochs - 1:
             print(f"  ep {ep:3d} T={rec['temperature']:.3f} cls={rec['cls']:.3f} acc={rec['acc']:.3f} "
                   f"adv={rec['adv']:.3f} adv_acc={rec['adv_acc']:.3f} unique={rec['n_unique']}", flush=True)
     return net, history

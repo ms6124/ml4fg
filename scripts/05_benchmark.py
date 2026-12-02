@@ -27,6 +27,7 @@ per_class_auprc_pooled.csv and oof.npz (out-of-fold + Wang probabilities for --s
 used by 10_paired_bootstrap.py).
 """
 import argparse
+import itertools
 import json
 import sys
 import time
@@ -41,6 +42,8 @@ import pandas as pd
 from retpanel.config import N_FOLDS, N_HVG, PANEL_SIZES, PROC, RESULTS, SEED
 from retpanel.data import SHARED_MAJOR
 from retpanel.metrics import donor_bootstrap, per_class_auprc, summarize
+from retpanel.grouplasso import group_lasso_path
+from retpanel.persist_panel import persist_panels
 from retpanel.models import ConcreteConfig, fit_logreg, predict_concrete, predict_proba_full, train_concrete
 from retpanel.panels import de_panel, hvg_panel, random_panel, wilcoxon_rankings
 from retpanel.preprocess import Scaler, lognorm, select_hvg
@@ -61,11 +64,25 @@ p.add_argument("--init", nargs="+", default=["random"], choices=["random", "de"]
 p.add_argument("--save-oof-ks", type=int, nargs="*", default=[50],
                help="panel sizes whose out-of-fold probabilities are saved to oof.npz")
 p.add_argument("--epochs", type=int, default=30)
+p.add_argument("--min-steps", type=int, nargs="+", default=[0],
+               help="minimum optimiser steps for concrete training (extra epochs on small tasks); "
+                    "several values = sweep, recorded in the method name")
+p.add_argument("--init-scale", type=float, nargs="+", default=[20.0],
+               help="logit boost on each DE gene for --init de; several values = sweep")
 p.add_argument("--no-full", action="store_true")
+p.add_argument("--no-panels", action="store_true",
+               help="skip the random/HVG/DE baselines (e.g. when re-running only the concrete selector)")
+p.add_argument("--grouplasso", action="store_true",
+               help="add group-lasso multinomial LR panels (one regularisation path per fold, all --ks)")
+p.add_argument("--persist", action="store_true",
+               help="add PERSIST panels (Covert et al. 2023; binarised input, all --ks)")
+p.add_argument("--tune", action="store_true",
+               help="hyperparameter tuning: use only outer fold 0's TRAINING donors, split them again by "
+                    "donor, and evaluate on the inner held-out donors (never touches outer test donors)")
 p.add_argument("--tag", default="")
 args = p.parse_args()
 
-tag = f"{args.task}_{args.split}{('_' + args.tag) if args.tag else ''}"
+tag = f"{args.task}_{args.split}{'_tune' if args.tune else ''}{('_' + args.tag) if args.tag else ''}"
 out_dir = RESULTS / tag
 out_dir.mkdir(parents=True, exist_ok=True)
 (out_dir / "per_class_auprc_pooled.csv").unlink(missing_ok=True)  # written in append mode below
@@ -93,6 +110,13 @@ if args.task == "major":
     wang = {"X": lognorm(w.X), "y": w.obs.major.map(cidx).values, "donor": w.obs.donor_id.values}
     shared_idx = [cidx[c] for c in SHARED_MAJOR if c in cidx]
 
+if args.tune:
+    assert args.split == "donor", "--tune uses the donor split"
+    outer = donor_folds(h.obs, label_col, args.folds, SEED)
+    keep = outer != 0
+    h, y, donors, X_log = h[keep].copy(), y[keep], donors[keep], X_log[keep]
+    wang = None  # the external test set is never used for tuning
+    print(f"[tune] outer fold 0 training donors only: {h.n_obs:,} cells, {len(set(donors))} donors")
 if args.split == "donor":
     fold = donor_folds(h.obs, label_col, args.folds, SEED)
     check_no_donor_leak(h.obs, fold)
@@ -162,7 +186,7 @@ for f in fold_ids:
 
     rank_series = pd.Series(np.arange(len(hvg_list)), index=hvg_list)
     rankings = wilcoxon_rankings(Xtr, hvg_list, y[tr], seed=SEED)
-    for k in args.ks:
+    for k in ([] if args.no_panels else args.ks):
         sel = {"hvg": hvg_panel(rank_series, k), "de": de_panel(rankings, k)}
         for s in range(args.n_random):
             sel[f"random_s{s}"] = random_panel(hvg_list, k, seed=SEED + 100 * f + s)
@@ -173,17 +197,39 @@ for f in fold_ids:
             if not m.startswith("random") or m == "random_s0":
                 panels_out[f"fold{f}|{m}|{k}"] = symbol.loc[genes].tolist()
 
+    if args.grouplasso:
+        print("  group lasso path", flush=True)
+        gl = group_lasso_path(Ztr, y[tr], len(classes), args.ks, seed=SEED)
+        for k in args.ks:
+            run_lr("grouplasso", k, gl[k])
+            panels_out[f"fold{f}|grouplasso|{k}"] = symbol.loc[[hvg_list[i] for i in gl[k]]].tolist()
+
+    if args.persist:
+        print("  PERSIST", flush=True)
+        tp = time.time()
+        pp = persist_panels(Xtr, y[tr], donors[tr], args.ks, seed=SEED)
+        print(f"  PERSIST done in {time.time() - tp:.0f}s", flush=True)
+        for k in args.ks:
+            run_lr("persist", k, pp[k])
+            panels_out[f"fold{f}|persist|{k}"] = symbol.loc[[hvg_list[i] for i in pp[k]]].tolist()
+
     multi_seed = len(args.seeds) > 1
     for k in args.concrete_ks:
         de_cols = rank_series.loc[de_panel(rankings, k)].values
         for init in args.init:
             base = "concrete" if init == "random" else "concrete_deinit"
-            for lam in args.adv:
+            scales = args.init_scale if init == "de" else [None]
+            for lam, ms, isc in itertools.product(args.adv, args.min_steps, scales):
                 name = base if lam == 0 else f"{base}_adv{lam:g}"
+                if len(args.min_steps) > 1:
+                    name += f"_ms{ms}"
+                if isc is not None and len(args.init_scale) > 1:
+                    name += f"_is{isc:g}"
                 for s in args.seeds:
                     print(f"  training {name} k={k} seed={s}")
-                    cfg = ConcreteConfig(k=k, epochs=args.epochs, adv_lambda=lam, seed=s,
-                                         init_cols=de_cols if init == "de" else None)
+                    cfg = ConcreteConfig(k=k, epochs=args.epochs, adv_lambda=lam, seed=s, min_steps=ms,
+                                         init_cols=de_cols if init == "de" else None,
+                                         init_scale=isc if isc is not None else 20.0)
                     net, hist = train_concrete(Ztr, y[tr], donors[tr], len(classes), cfg)
                     cols = net.selector.panel()
                     genes = [hvg_list[i] for i in cols]

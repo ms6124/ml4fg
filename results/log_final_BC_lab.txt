@@ -1,0 +1,208 @@
+[BC_lab_final] 68,700 cells, 35,449 genes, 14 classes, 104 donors
+lab split test cells: 4603 train cells: 64097
+
+=== fold 0: train 64,097 cells / 87 donors; test 4,603 cells / 17 donors (30s)
+         full_lr k=3000  macro-auPR=0.9974  macro-F1=0.9784
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+             hvg k=  10  macro-auPR=0.7754  macro-F1=0.7423
+              de k=  10  macro-auPR=0.8750  macro-F1=0.8197
+          random k=  10  macro-auPR=0.1918  macro-F1=0.1878
+          random k=  10  macro-auPR=0.1233  macro-F1=0.1085
+          random k=  10  macro-auPR=0.0866  macro-F1=0.0565
+             hvg k=  25  macro-auPR=0.9276  macro-F1=0.8830
+              de k=  25  macro-auPR=0.9825  macro-F1=0.9471
+          random k=  25  macro-auPR=0.2073  macro-F1=0.2107
+          random k=  25  macro-auPR=0.1291  macro-F1=0.1199
+          random k=  25  macro-auPR=0.1934  macro-F1=0.1912
+             hvg k=  50  macro-auPR=0.9895  macro-F1=0.9596
+              de k=  50  macro-auPR=0.9958  macro-F1=0.9772
+          random k=  50  macro-auPR=0.5222  macro-F1=0.4829
+          random k=  50  macro-auPR=0.2255  macro-F1=0.2320
+          random k=  50  macro-auPR=0.3555  macro-F1=0.3594
+             hvg k= 100  macro-auPR=0.9959  macro-F1=0.9760
+              de k= 100  macro-auPR=0.9968  macro-F1=0.9800
+          random k= 100  macro-auPR=0.5595  macro-F1=0.5252
+          random k= 100  macro-auPR=0.4267  macro-F1=0.4159
+          random k= 100  macro-auPR=0.2934  macro-F1=0.2933
+             hvg k= 200  macro-auPR=0.9967  macro-F1=0.9816
+              de k= 200  macro-auPR=0.9977  macro-F1=0.9874
+          random k= 200  macro-auPR=0.7831  macro-F1=0.6959
+          random k= 200  macro-auPR=0.7104  macro-F1=0.6324
+          random k= 200  macro-auPR=0.7321  macro-F1=0.6540
+  group lasso path
+    group lasso lam=2.48e-01 active genes=0 iters=2
+    group lasso lam=2.08e-01 active genes=9 iters=59
+    group lasso lam=1.74e-01 active genes=17 iters=49
+    group lasso lam=1.46e-01 active genes=26 iters=48
+    group lasso lam=1.22e-01 active genes=28 iters=64
+    group lasso lam=1.02e-01 active genes=45 iters=30
+    group lasso lam=8.59e-02 active genes=43 iters=54
+    group lasso lam=7.19e-02 active genes=57 iters=30
+    group lasso lam=6.02e-02 active genes=58 iters=39
+    group lasso lam=5.05e-02 active genes=67 iters=37
+    group lasso lam=4.23e-02 active genes=70 iters=49
+    group lasso lam=3.54e-02 active genes=74 iters=42
+    group lasso lam=2.97e-02 active genes=79 iters=47
+    group lasso lam=2.48e-02 active genes=84 iters=53
+    group lasso lam=2.08e-02 active genes=93 iters=46
+    group lasso lam=1.74e-02 active genes=90 iters=77
+    group lasso lam=1.46e-02 active genes=101 iters=48
+    group lasso lam=1.22e-02 active genes=104 iters=62
+    group lasso lam=1.02e-02 active genes=111 iters=70
+    group lasso lam=8.59e-03 active genes=124 iters=59
+    group lasso lam=7.19e-03 active genes=122 iters=94
+    group lasso lam=6.02e-03 active genes=134 iters=75
+    group lasso lam=5.05e-03 active genes=134 iters=98
+    group lasso lam=4.23e-03 active genes=155 iters=80
+    group lasso lam=3.54e-03 active genes=156 iters=138
+    group lasso lam=2.97e-03 active genes=171 iters=92
+    group lasso lam=2.48e-03 active genes=176 iters=128
+    group lasso lam=2.08e-03 active genes=220 iters=2
+      grouplasso k=  10  macro-auPR=0.9166  macro-F1=0.8718
+      grouplasso k=  25  macro-auPR=0.9864  macro-F1=0.9592
+      grouplasso k=  50  macro-auPR=0.9972  macro-F1=0.9780
+      grouplasso k= 100  macro-auPR=0.9972  macro-F1=0.9839
+      grouplasso k= 200  macro-auPR=0.9967  macro-F1=0.9869
+  training concrete k=25 seed=0
+  ep   0 T=1.794 cls=1.892 acc=0.376 adv=0.000 adv_acc=0.000 unique=23
+  ep  10 T=0.595 cls=0.130 acc=0.959 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.197 cls=0.102 acc=0.967 adv=0.000 adv_acc=0.000 unique=25
+  ep  30 T=0.065 cls=0.089 acc=0.970 adv=0.000 adv_acc=0.000 unique=25
+  ep  40 T=0.022 cls=0.083 acc=0.972 adv=0.000 adv_acc=0.000 unique=25
+  ep  50 T=0.010 cls=0.075 acc=0.974 adv=0.000 adv_acc=0.000 unique=25
+  ep  60 T=0.010 cls=0.068 acc=0.977 adv=0.000 adv_acc=0.000 unique=25
+  ep  63 T=0.010 cls=0.068 acc=0.976 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9936  macro-F1=0.9654
+        concrete k=  25  macro-auPR=0.9920  macro-F1=0.9639
+  training concrete k=25 seed=1
+  ep   0 T=1.794 cls=1.852 acc=0.398 adv=0.000 adv_acc=0.000 unique=21
+  ep  10 T=0.595 cls=0.137 acc=0.955 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.197 cls=0.103 acc=0.966 adv=0.000 adv_acc=0.000 unique=25
+  ep  30 T=0.065 cls=0.090 acc=0.971 adv=0.000 adv_acc=0.000 unique=25
+  ep  40 T=0.022 cls=0.080 acc=0.974 adv=0.000 adv_acc=0.000 unique=25
+  ep  50 T=0.010 cls=0.078 acc=0.974 adv=0.000 adv_acc=0.000 unique=25
+  ep  60 T=0.010 cls=0.069 acc=0.977 adv=0.000 adv_acc=0.000 unique=25
+  ep  63 T=0.010 cls=0.068 acc=0.976 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9934  macro-F1=0.9542
+        concrete k=  25  macro-auPR=0.9936  macro-F1=0.9671
+  training concrete k=25 seed=2
+  ep   0 T=1.794 cls=1.908 acc=0.378 adv=0.000 adv_acc=0.000 unique=22
+  ep  10 T=0.595 cls=0.129 acc=0.958 adv=0.000 adv_acc=0.000 unique=25
+  ep  20 T=0.197 cls=0.096 acc=0.969 adv=0.000 adv_acc=0.000 unique=25
+  ep  30 T=0.065 cls=0.084 acc=0.972 adv=0.000 adv_acc=0.000 unique=25
+  ep  40 T=0.022 cls=0.077 acc=0.974 adv=0.000 adv_acc=0.000 unique=25
+  ep  50 T=0.010 cls=0.070 acc=0.976 adv=0.000 adv_acc=0.000 unique=25
+  ep  60 T=0.010 cls=0.065 acc=0.977 adv=0.000 adv_acc=0.000 unique=25
+  ep  63 T=0.010 cls=0.062 acc=0.978 adv=0.000 adv_acc=0.000 unique=25
+    concrete_mlp k=  25  macro-auPR=0.9946  macro-F1=0.9637
+        concrete k=  25  macro-auPR=0.9936  macro-F1=0.9676
+  training concrete k=50 seed=0
+  ep   0 T=1.794 cls=1.770 acc=0.438 adv=0.000 adv_acc=0.000 unique=40
+  ep  10 T=0.595 cls=0.077 acc=0.976 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.197 cls=0.049 acc=0.984 adv=0.000 adv_acc=0.000 unique=50
+  ep  30 T=0.065 cls=0.037 acc=0.988 adv=0.000 adv_acc=0.000 unique=50
+  ep  40 T=0.022 cls=0.030 acc=0.990 adv=0.000 adv_acc=0.000 unique=50
+  ep  50 T=0.010 cls=0.023 acc=0.992 adv=0.000 adv_acc=0.000 unique=50
+  ep  60 T=0.010 cls=0.019 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+  ep  63 T=0.010 cls=0.019 acc=0.993 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9967  macro-F1=0.9798
+        concrete k=  50  macro-auPR=0.9972  macro-F1=0.9786
+  training concrete k=50 seed=1
+  ep   0 T=1.794 cls=1.717 acc=0.463 adv=0.000 adv_acc=0.000 unique=40
+  ep  10 T=0.595 cls=0.069 acc=0.978 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.197 cls=0.049 acc=0.984 adv=0.000 adv_acc=0.000 unique=50
+  ep  30 T=0.065 cls=0.041 acc=0.987 adv=0.000 adv_acc=0.000 unique=50
+  ep  40 T=0.022 cls=0.029 acc=0.990 adv=0.000 adv_acc=0.000 unique=50
+  ep  50 T=0.010 cls=0.025 acc=0.991 adv=0.000 adv_acc=0.000 unique=50
+  ep  60 T=0.010 cls=0.020 acc=0.993 adv=0.000 adv_acc=0.000 unique=50
+  ep  63 T=0.010 cls=0.019 acc=0.994 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9964  macro-F1=0.9717
+        concrete k=  50  macro-auPR=0.9972  macro-F1=0.9795
+  training concrete k=50 seed=2
+  ep   0 T=1.794 cls=1.726 acc=0.449 adv=0.000 adv_acc=0.000 unique=44
+  ep  10 T=0.595 cls=0.083 acc=0.975 adv=0.000 adv_acc=0.000 unique=50
+  ep  20 T=0.197 cls=0.052 acc=0.983 adv=0.000 adv_acc=0.000 unique=50
+  ep  30 T=0.065 cls=0.039 acc=0.987 adv=0.000 adv_acc=0.000 unique=50
+  ep  40 T=0.022 cls=0.031 acc=0.990 adv=0.000 adv_acc=0.000 unique=50
+  ep  50 T=0.010 cls=0.025 acc=0.991 adv=0.000 adv_acc=0.000 unique=50
+  ep  60 T=0.010 cls=0.024 acc=0.992 adv=0.000 adv_acc=0.000 unique=50
+  ep  63 T=0.010 cls=0.020 acc=0.993 adv=0.000 adv_acc=0.000 unique=50
+    concrete_mlp k=  50  macro-auPR=0.9969  macro-F1=0.9747
+        concrete k=  50  macro-auPR=0.9972  macro-F1=0.9755
+
+                                  macro_auprc         macro_f1         balanced_acc        
+                                        mean     std     mean     std         mean     std
+split          method       k                                                             
+heldout_donors concrete     25        0.9931  0.0010   0.9662  0.0020       0.9737  0.0010
+                            50        0.9972  0.0000   0.9779  0.0021       0.9833  0.0013
+               concrete_mlp 25        0.9939  0.0007   0.9611  0.0060       0.9724  0.0024
+                            50        0.9967  0.0003   0.9754  0.0041       0.9834  0.0011
+               de           10        0.8750     NaN   0.8197     NaN       0.8341     NaN
+                            25        0.9825     NaN   0.9471     NaN       0.9520     NaN
+                            50        0.9958     NaN   0.9772     NaN       0.9803     NaN
+                            100       0.9968     NaN   0.9800     NaN       0.9830     NaN
+                            200       0.9977     NaN   0.9874     NaN       0.9887     NaN
+               full_lr      3000      0.9974     NaN   0.9784     NaN       0.9871     NaN
+               grouplasso   10        0.9166     NaN   0.8718     NaN       0.8835     NaN
+                            25        0.9864     NaN   0.9592     NaN       0.9637     NaN
+                            50        0.9972     NaN   0.9780     NaN       0.9825     NaN
+                            100       0.9972     NaN   0.9839     NaN       0.9871     NaN
+                            200       0.9967     NaN   0.9869     NaN       0.9883     NaN
+               hvg          10        0.7754     NaN   0.7423     NaN       0.7485     NaN
+                            25        0.9276     NaN   0.8830     NaN       0.9030     NaN
+                            50        0.9895     NaN   0.9596     NaN       0.9720     NaN
+                            100       0.9959     NaN   0.9760     NaN       0.9823     NaN
+                            200       0.9967     NaN   0.9816     NaN       0.9850     NaN
+               random       10        0.1339  0.0534   0.1176  0.0662       0.1420  0.0583
+                            25        0.1766  0.0417   0.1739  0.0478       0.1921  0.0368
+                            50        0.3677  0.1487   0.3581  0.1255       0.3671  0.1279
+                            100       0.4266  0.1331   0.4115  0.1160       0.4251  0.1114
+                            200       0.7419  0.0373   0.6607  0.0323       0.6962  0.0384
+
+pooled OOF (donor-bootstrap 95% CI):
+       method    k seed  pooled_macro_auprc  ci_lo  ci_hi
+     full_lr 3000                   0.9974 0.9935 0.9990
+         hvg   10                   0.7754 0.7410 0.8095
+          de   10                   0.8750 0.8221 0.9022
+      random   10   s0              0.1918    NaN    NaN
+      random   10   s1              0.1233    NaN    NaN
+      random   10   s2              0.0866    NaN    NaN
+         hvg   25                   0.9276 0.9026 0.9412
+          de   25                   0.9825 0.9691 0.9893
+      random   25   s0              0.2073    NaN    NaN
+      random   25   s1              0.1291    NaN    NaN
+      random   25   s2              0.1934    NaN    NaN
+         hvg   50                   0.9895 0.9817 0.9941
+          de   50                   0.9958 0.9906 0.9978
+      random   50   s0              0.5222    NaN    NaN
+      random   50   s1              0.2255    NaN    NaN
+      random   50   s2              0.3555    NaN    NaN
+         hvg  100                   0.9959 0.9902 0.9980
+          de  100                   0.9968 0.9890 0.9988
+      random  100   s0              0.5595    NaN    NaN
+      random  100   s1              0.4267    NaN    NaN
+      random  100   s2              0.2934    NaN    NaN
+         hvg  200                   0.9967 0.9916 0.9986
+          de  200                   0.9977 0.9939 0.9990
+      random  200   s0              0.7831    NaN    NaN
+      random  200   s1              0.7104    NaN    NaN
+      random  200   s2              0.7321    NaN    NaN
+  grouplasso   10                   0.9166 0.8932 0.9384
+  grouplasso   25                   0.9864 0.9743 0.9929
+  grouplasso   50                   0.9972 0.9930 0.9988
+  grouplasso  100                   0.9972 0.9923 0.9988
+  grouplasso  200                   0.9967 0.9885 0.9989
+concrete_mlp   25   s0              0.9936 0.9856 0.9966
+    concrete   25   s0              0.9920 0.9830 0.9954
+concrete_mlp   25   s1              0.9934 0.9863 0.9964
+    concrete   25   s1              0.9936 0.9870 0.9966
+concrete_mlp   25   s2              0.9946 0.9894 0.9969
+    concrete   25   s2              0.9936 0.9871 0.9959
+concrete_mlp   50   s0              0.9967 0.9891 0.9986
+    concrete   50   s0              0.9972 0.9927 0.9988
+concrete_mlp   50   s1              0.9964 0.9880 0.9987
+    concrete   50   s1              0.9972 0.9935 0.9987
+concrete_mlp   50   s2              0.9969 0.9925 0.9986
+    concrete   50   s2              0.9972 0.9926 0.9987
+done in 280s -> /Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/results/BC_lab_final

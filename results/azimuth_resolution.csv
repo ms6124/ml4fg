@@ -1,0 +1,5 @@
+task,our_classes,azimuth_labels,one_to_one,labels_used
+major,9,9,9,Amacrine cell; Astrocyte; Bipolar cell; Cone cell; Ganglion cell; Horizontal cell; Microglia; Muller glia; Rod cell
+BC,14,3,1,Cone-OFF-bipolar cell; Cone-ON-bipolar cell; Rod-bipolar cell
+RGC,10,1,0,Ganglion cell
+AC,71,1,0,Amacrine cell

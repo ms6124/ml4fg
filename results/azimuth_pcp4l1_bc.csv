@@ -1,0 +1,15 @@
+subtype,GRIK1_detected,GRM6_detected,PCP4L1_detected,GRIK1_mean_expr,GRM6_mean_expr,PCP4L1_mean_expr,azimuth_label
+BC:BB,0.146,0.911,0.605,0.822,4.007,1.206,Cone-ON-bipolar cell
+BC:IMB,0.128,0.841,0.574,0.244,2.817,1.129,Cone-ON-bipolar cell
+BC:GB,0.157,0.736,0.233,0.732,1.899,0.335,Cone-ON-bipolar cell
+BC:DB4a,0.122,0.961,0.218,0.829,6.467,0.279,Cone-ON-bipolar cell
+BC:DB5,0.106,0.949,0.138,0.158,5.31,0.171,Cone-ON-bipolar cell
+BC:RB,0.11,0.959,0.083,0.205,6.72,0.103,Rod-bipolar cell
+BC:DB4b,0.109,0.951,0.04,0.181,5.136,0.045,Cone-ON-bipolar cell
+BC:DB6,0.13,0.942,0.024,0.643,4.518,0.032,Cone-ON-bipolar cell
+BC:DB2,1.0,0.061,0.021,56.425,0.072,0.024,Cone-OFF-bipolar cell
+BC:DB3a,0.996,0.086,0.021,24.161,0.133,0.025,Cone-OFF-bipolar cell
+BC:DB3b,1.0,0.093,0.02,53.879,0.11,0.021,Cone-OFF-bipolar cell
+BC:FMB,0.999,0.218,0.019,36.282,0.277,0.021,Cone-OFF-bipolar cell
+BC:DB1,0.995,0.149,0.018,19.341,0.173,0.02,Cone-OFF-bipolar cell
+BC:OFFx,0.997,0.156,0.015,17.527,0.187,0.015,Cone-OFF-bipolar cell

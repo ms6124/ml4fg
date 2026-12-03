@@ -1,0 +1,202 @@
+[major_donor_gl] 272,687 cells, 35,449 genes, 9 classes, 104 donors
+/Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/src/retpanel/splits.py:23: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  per_donor = pd.Series(fold).groupby(obs["donor_id"].values).nunique()
+
+=== fold 0: train 216,671 cells / 83 donors; test 56,016 cells / 21 donors (52s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  group lasso path
+    group lasso lam=6.62e-01 active genes=0 iters=2
+    group lasso lam=5.55e-01 active genes=1 iters=77
+    group lasso lam=4.65e-01 active genes=2 iters=40
+    group lasso lam=3.89e-01 active genes=2 iters=125
+    group lasso lam=3.26e-01 active genes=7 iters=51
+    group lasso lam=2.73e-01 active genes=16 iters=55
+    group lasso lam=2.29e-01 active genes=41 iters=74
+    group lasso lam=1.92e-01 active genes=36 iters=113
+    group lasso lam=1.61e-01 active genes=55 iters=77
+    group lasso lam=1.35e-01 active genes=59 iters=84
+    group lasso lam=1.13e-01 active genes=71 iters=74
+    group lasso lam=9.44e-02 active genes=82 iters=71
+    group lasso lam=7.91e-02 active genes=88 iters=75
+    group lasso lam=6.62e-02 active genes=103 iters=61
+    group lasso lam=5.55e-02 active genes=85 iters=141
+    group lasso lam=4.65e-02 active genes=115 iters=71
+    group lasso lam=3.89e-02 active genes=110 iters=104
+    group lasso lam=3.26e-02 active genes=130 iters=72
+    group lasso lam=2.73e-02 active genes=130 iters=84
+    group lasso lam=2.29e-02 active genes=118 iters=163
+    group lasso lam=1.92e-02 active genes=152 iters=81
+    group lasso lam=1.61e-02 active genes=148 iters=107
+    group lasso lam=1.35e-02 active genes=149 iters=128
+    group lasso lam=1.13e-02 active genes=165 iters=117
+    group lasso lam=9.44e-03 active genes=230 iters=2
+      grouplasso k=  10  macro-auPR=0.7649  macro-F1=0.7279  | Wang auPR=0.5504
+      grouplasso k=  25  macro-auPR=0.9911  macro-F1=0.9694  | Wang auPR=0.8953
+      grouplasso k=  50  macro-auPR=0.9993  macro-F1=0.9927  | Wang auPR=0.9540
+      grouplasso k= 100  macro-auPR=0.9998  macro-F1=0.9965  | Wang auPR=0.9599
+      grouplasso k= 200  macro-auPR=0.9999  macro-F1=0.9980  | Wang auPR=0.9685
+
+=== fold 1: train 217,145 cells / 83 donors; test 55,542 cells / 21 donors (227s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  group lasso path
+    group lasso lam=6.44e-01 active genes=0 iters=2
+    group lasso lam=5.39e-01 active genes=3 iters=35
+    group lasso lam=4.52e-01 active genes=2 iters=102
+    group lasso lam=3.78e-01 active genes=2 iters=86
+    group lasso lam=3.17e-01 active genes=6 iters=108
+    group lasso lam=2.65e-01 active genes=16 iters=97
+    group lasso lam=2.22e-01 active genes=32 iters=99
+    group lasso lam=1.86e-01 active genes=41 iters=90
+    group lasso lam=1.56e-01 active genes=65 iters=54
+    group lasso lam=1.31e-01 active genes=69 iters=74
+    group lasso lam=1.10e-01 active genes=64 iters=102
+    group lasso lam=9.17e-02 active genes=94 iters=54
+    group lasso lam=7.68e-02 active genes=89 iters=76
+    group lasso lam=6.44e-02 active genes=78 iters=156
+    group lasso lam=5.39e-02 active genes=106 iters=69
+    group lasso lam=4.52e-02 active genes=123 iters=60
+    group lasso lam=3.78e-02 active genes=116 iters=86
+    group lasso lam=3.17e-02 active genes=123 iters=82
+    group lasso lam=2.65e-02 active genes=124 iters=94
+    group lasso lam=2.22e-02 active genes=120 iters=142
+    group lasso lam=1.86e-02 active genes=140 iters=98
+    group lasso lam=1.56e-02 active genes=139 iters=116
+    group lasso lam=1.31e-02 active genes=150 iters=117
+    group lasso lam=1.10e-02 active genes=149 iters=145
+    group lasso lam=9.17e-03 active genes=224 iters=2
+      grouplasso k=  10  macro-auPR=0.8005  macro-F1=0.7708  | Wang auPR=0.5628
+      grouplasso k=  25  macro-auPR=0.9892  macro-F1=0.9636  | Wang auPR=0.9224
+      grouplasso k=  50  macro-auPR=0.9979  macro-F1=0.9888  | Wang auPR=0.9478
+      grouplasso k= 100  macro-auPR=0.9995  macro-F1=0.9941  | Wang auPR=0.9681
+      grouplasso k= 200  macro-auPR=0.9997  macro-F1=0.9949  | Wang auPR=0.9697
+
+=== fold 2: train 219,982 cells / 84 donors; test 52,705 cells / 20 donors (409s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  group lasso path
+    group lasso lam=6.78e-01 active genes=1 iters=2
+    group lasso lam=5.68e-01 active genes=1 iters=64
+    group lasso lam=4.76e-01 active genes=1 iters=89
+    group lasso lam=3.98e-01 active genes=4 iters=20
+    group lasso lam=3.34e-01 active genes=6 iters=58
+    group lasso lam=2.80e-01 active genes=11 iters=78
+    group lasso lam=2.34e-01 active genes=30 iters=76
+    group lasso lam=1.96e-01 active genes=39 iters=99
+    group lasso lam=1.64e-01 active genes=48 iters=85
+    group lasso lam=1.38e-01 active genes=60 iters=76
+    group lasso lam=1.15e-01 active genes=67 iters=75
+    group lasso lam=9.66e-02 active genes=78 iters=74
+    group lasso lam=8.09e-02 active genes=76 iters=107
+    group lasso lam=6.78e-02 active genes=98 iters=62
+    group lasso lam=5.68e-02 active genes=109 iters=62
+    group lasso lam=4.76e-02 active genes=96 iters=120
+    group lasso lam=3.98e-02 active genes=118 iters=75
+    group lasso lam=3.34e-02 active genes=128 iters=79
+    group lasso lam=2.80e-02 active genes=126 iters=104
+    group lasso lam=2.34e-02 active genes=146 iters=75
+    group lasso lam=1.96e-02 active genes=150 iters=86
+    group lasso lam=1.64e-02 active genes=137 iters=185
+    group lasso lam=1.38e-02 active genes=163 iters=93
+    group lasso lam=1.15e-02 active genes=163 iters=116
+    group lasso lam=9.66e-03 active genes=226 iters=2
+      grouplasso k=  10  macro-auPR=0.7376  macro-F1=0.7109  | Wang auPR=0.5451
+      grouplasso k=  25  macro-auPR=0.9913  macro-F1=0.9674  | Wang auPR=0.8959
+      grouplasso k=  50  macro-auPR=0.9996  macro-F1=0.9933  | Wang auPR=0.9483
+      grouplasso k= 100  macro-auPR=0.9999  macro-F1=0.9966  | Wang auPR=0.9631
+      grouplasso k= 200  macro-auPR=1.0000  macro-F1=0.9980  | Wang auPR=0.9688
+
+=== fold 3: train 217,388 cells / 83 donors; test 55,299 cells / 21 donors (578s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  group lasso path
+    group lasso lam=6.86e-01 active genes=0 iters=2
+    group lasso lam=5.74e-01 active genes=2 iters=43
+    group lasso lam=4.81e-01 active genes=2 iters=103
+    group lasso lam=4.03e-01 active genes=2 iters=40
+    group lasso lam=3.38e-01 active genes=6 iters=49
+    group lasso lam=2.83e-01 active genes=10 iters=167
+    group lasso lam=2.37e-01 active genes=32 iters=74
+    group lasso lam=1.98e-01 active genes=45 iters=75
+    group lasso lam=1.66e-01 active genes=46 iters=110
+    group lasso lam=1.39e-01 active genes=62 iters=82
+    group lasso lam=1.17e-01 active genes=71 iters=75
+    group lasso lam=9.77e-02 active genes=94 iters=57
+    group lasso lam=8.19e-02 active genes=82 iters=102
+    group lasso lam=6.86e-02 active genes=105 iters=59
+    group lasso lam=5.74e-02 active genes=94 iters=103
+    group lasso lam=4.81e-02 active genes=103 iters=91
+    group lasso lam=4.03e-02 active genes=134 iters=61
+    group lasso lam=3.38e-02 active genes=107 iters=145
+    group lasso lam=2.83e-02 active genes=141 iters=77
+    group lasso lam=2.37e-02 active genes=144 iters=88
+    group lasso lam=1.98e-02 active genes=144 iters=102
+    group lasso lam=1.66e-02 active genes=148 iters=112
+    group lasso lam=1.39e-02 active genes=150 iters=124
+    group lasso lam=1.17e-02 active genes=159 iters=136
+    group lasso lam=9.77e-03 active genes=238 iters=2
+      grouplasso k=  10  macro-auPR=0.7280  macro-F1=0.7008  | Wang auPR=0.5494
+      grouplasso k=  25  macro-auPR=0.9886  macro-F1=0.9607  | Wang auPR=0.8948
+      grouplasso k=  50  macro-auPR=0.9989  macro-F1=0.9895  | Wang auPR=0.9486
+      grouplasso k= 100  macro-auPR=0.9996  macro-F1=0.9939  | Wang auPR=0.9645
+      grouplasso k= 200  macro-auPR=0.9997  macro-F1=0.9949  | Wang auPR=0.9681
+
+=== fold 4: train 219,562 cells / 83 donors; test 53,125 cells / 21 donors (757s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  group lasso path
+    group lasso lam=6.45e-01 active genes=0 iters=2
+    group lasso lam=5.40e-01 active genes=4 iters=32
+    group lasso lam=4.53e-01 active genes=2 iters=90
+    group lasso lam=3.79e-01 active genes=4 iters=111
+    group lasso lam=3.18e-01 active genes=7 iters=79
+    group lasso lam=2.66e-01 active genes=20 iters=52
+    group lasso lam=2.23e-01 active genes=40 iters=79
+    group lasso lam=1.87e-01 active genes=37 iters=121
+    group lasso lam=1.56e-01 active genes=55 iters=76
+    group lasso lam=1.31e-01 active genes=52 iters=106
+    group lasso lam=1.10e-01 active genes=85 iters=59
+    group lasso lam=9.19e-02 active genes=90 iters=62
+    group lasso lam=7.70e-02 active genes=87 iters=85
+    group lasso lam=6.45e-02 active genes=90 iters=92
+    group lasso lam=5.40e-02 active genes=111 iters=63
+    group lasso lam=4.53e-02 active genes=114 iters=72
+    group lasso lam=3.79e-02 active genes=99 iters=131
+    group lasso lam=3.18e-02 active genes=127 iters=83
+    group lasso lam=2.66e-02 active genes=137 iters=78
+    group lasso lam=2.23e-02 active genes=131 iters=110
+    group lasso lam=1.87e-02 active genes=145 iters=90
+    group lasso lam=1.56e-02 active genes=149 iters=105
+    group lasso lam=1.31e-02 active genes=137 iters=206
+    group lasso lam=1.10e-02 active genes=179 iters=93
+    group lasso lam=9.19e-03 active genes=187 iters=103
+    group lasso lam=7.70e-03 active genes=246 iters=2
+      grouplasso k=  10  macro-auPR=0.6477  macro-F1=0.6029  | Wang auPR=0.5201
+      grouplasso k=  25  macro-auPR=0.9920  macro-F1=0.9669  | Wang auPR=0.8947
+      grouplasso k=  50  macro-auPR=0.9996  macro-F1=0.9921  | Wang auPR=0.9538
+      grouplasso k= 100  macro-auPR=0.9999  macro-F1=0.9975  | Wang auPR=0.9633
+      grouplasso k= 200  macro-auPR=1.0000  macro-F1=0.9986  | Wang auPR=0.9692
+
+                               macro_auprc         macro_f1         balanced_acc        
+                                     mean     std     mean     std         mean     std
+split          method     k                                                            
+heldout_donors grouplasso 10       0.7357  0.0567   0.7027  0.0619       0.7091  0.0595
+                          25       0.9905  0.0014   0.9656  0.0034       0.9637  0.0047
+                          50       0.9991  0.0007   0.9913  0.0020       0.9906  0.0028
+                          100      0.9998  0.0002   0.9957  0.0016       0.9952  0.0024
+                          200      0.9999  0.0001   0.9969  0.0018       0.9963  0.0024
+wang2022       grouplasso 10       0.5456  0.0157   0.5435  0.0506       0.5419  0.0249
+                          25       0.9006  0.0122   0.8492  0.0137       0.8197  0.0154
+                          50       0.9505  0.0031   0.9108  0.0052       0.8717  0.0098
+                          100      0.9638  0.0030   0.9186  0.0030       0.8739  0.0036
+                          200      0.9689  0.0006   0.9215  0.0022       0.8755  0.0033
+
+pooled OOF (donor-bootstrap 95% CI):
+     method   k seed  pooled_macro_auprc  ci_lo  ci_hi
+grouplasso  10                   0.7514 0.7382 0.7642
+grouplasso  25                   0.9904 0.9882 0.9923
+grouplasso  50                   0.9990 0.9983 0.9995
+grouplasso 100                   0.9997 0.9995 0.9999
+grouplasso 200                   0.9998 0.9997 0.9999
+done in 972s -> /Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/results/major_donor_gl

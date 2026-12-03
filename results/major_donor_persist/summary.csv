@@ -1,0 +1,9 @@
+,,,macro_auprc,macro_auprc,macro_f1,macro_f1,balanced_acc,balanced_acc
+,,,mean,std,mean,std,mean,std
+split,method,k,,,,,,
+heldout_donors,persist,10,0.8806,0.0236,0.8353,0.0324,0.8309,0.0321
+heldout_donors,persist,25,0.9906,0.0047,0.9647,0.0081,0.9635,0.0128
+heldout_donors,persist,50,0.9983,0.0007,0.9881,0.003,0.9872,0.0039
+wang2022,persist,10,0.7078,0.0322,0.6603,0.041,0.673,0.0161
+wang2022,persist,25,0.8709,0.007,0.8235,0.0101,0.8154,0.0044
+wang2022,persist,50,0.9123,0.0221,0.8818,0.0185,0.8493,0.0202

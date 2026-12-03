@@ -15,7 +15,7 @@ claim. We therefore report three things per panel (fold, seed):
      with a label-permutation p-value (genes of both panels pooled and reshuffled)
 
 Usage: python scripts/12_atac_panels.py --run major_donor_final --ks 25 50 \
-           --methods concrete concrete_deinit hvg [--region promoter|genebody]
+           --methods concrete grouplasso hvg [--region promoter|genebody]
 Inputs: data/processed/atac_promoter_cpm.parquet (scripts/07_atac_promoters.py)
 Output: results/<run>/atac_gene_scores.csv, atac_panel_scores.csv, atac_vs_de.csv
 """
@@ -37,7 +37,7 @@ from retpanel.preprocess import lognorm
 p = argparse.ArgumentParser()
 p.add_argument("--run", default="major_donor_final")
 p.add_argument("--ks", type=int, nargs="+", default=[50])
-p.add_argument("--methods", nargs="+", default=["concrete", "concrete_deinit", "hvg"])
+p.add_argument("--methods", nargs="+", default=["concrete", "grouplasso", "persist", "hvg"])
 p.add_argument("--region", default="promoter", choices=["promoter", "genebody"])
 p.add_argument("--n-perm", type=int, default=2000)
 args = p.parse_args()

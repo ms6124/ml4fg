@@ -1,0 +1,13 @@
+,,,macro_auprc,macro_auprc,macro_f1,macro_f1,balanced_acc,balanced_acc
+,,,mean,std,mean,std,mean,std
+split,method,k,,,,,,
+heldout_donors,grouplasso,10,0.7357,0.0567,0.7027,0.0619,0.7091,0.0595
+heldout_donors,grouplasso,25,0.9905,0.0014,0.9656,0.0034,0.9637,0.0047
+heldout_donors,grouplasso,50,0.9991,0.0007,0.9913,0.002,0.9906,0.0028
+heldout_donors,grouplasso,100,0.9998,0.0002,0.9957,0.0016,0.9952,0.0024
+heldout_donors,grouplasso,200,0.9999,0.0001,0.9969,0.0018,0.9963,0.0024
+wang2022,grouplasso,10,0.5456,0.0157,0.5435,0.0506,0.5419,0.0249
+wang2022,grouplasso,25,0.9006,0.0122,0.8492,0.0137,0.8197,0.0154
+wang2022,grouplasso,50,0.9505,0.0031,0.9108,0.0052,0.8717,0.0098
+wang2022,grouplasso,100,0.9638,0.003,0.9186,0.003,0.8739,0.0036
+wang2022,grouplasso,200,0.9689,0.0006,0.9215,0.0022,0.8755,0.0033

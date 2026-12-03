@@ -31,7 +31,7 @@ TASKS = [("major", "wang2022", "a  Major classes → Wang 2022"),
 STYLE = {  # method -> (label, colour slot, marker)
     "de": ("Wilcoxon DE", 0, "o"), "hvg": ("top-variance (HVG)", 1, "s"),
     "random": ("random HVGs", 2, "D"), "concrete": ("concrete", 3, "^"),
-    "concrete_deinit": ("concrete, DE init", 4, "v"), "concrete_adv1": ("concrete + donor-adv.", 6, "P"),
+    "grouplasso": ("group-lasso LR", 4, "v"), "persist": ("PERSIST", 5, "X"), "concrete_adv1": ("concrete + donor-adv.", 6, "P"),
 }
 
 
@@ -89,7 +89,7 @@ for task, split, title in TASKS:
         continue
     pb = pd.read_csv(d / "paired_bootstrap.csv")
     want = "wang2022" if task == "major" else "heldout_hrca"
-    pb = pb[(pb.comparison == "vs DE") & (pb["eval"] == want) & pb.method_a.isin(["concrete", "concrete_deinit"])]
+    pb = pb[(pb.comparison == "vs DE") & (pb["eval"] == want) & pb.method_a.isin(["concrete", "grouplasso", "persist"])]
     rows.append(pb.assign(task=title[3:]))
 if rows:
     pb = pd.concat(rows)
@@ -128,7 +128,7 @@ if probe:
     ks = sorted(set(dp[dp.method != "hvg_universe"].k))
     k_show = 50 if 50 in ks else ks[-1]
     dp = dp[(dp.k == k_show) | (dp.method == "hvg_universe")]
-    order = ["hvg_universe", "hvg", "de", "concrete", "concrete_deinit"] + sorted(
+    order = ["hvg_universe", "hvg", "de", "grouplasso", "persist", "concrete"] + sorted(
         m for m in dp.method.unique() if "adv" in m)
     order = [m for m in order if m in dp.method.unique()]
     tasks = list(dp.task.unique())
@@ -188,7 +188,7 @@ if d is not None and (d / "atac_panel_scores.csv").exists():
     fig, axes = plt.subplots(1, len(ks), figsize=(3.6 * len(ks), 2.8), sharey=True, squeeze=False)
     for ax, k in zip(axes[0], ks):
         g = ps[ps.k == k]
-        methods = [m for m in ["de", "concrete", "concrete_deinit", "hvg"] if m in g.method.unique()]
+        methods = [m for m in ["de", "concrete", "grouplasso", "persist", "hvg"] if m in g.method.unique()]
         for i, m in enumerate(methods):
             gm = g[g.method == m]
             ax.scatter(np.full(len(gm), i) + np.linspace(-0.12, 0.12, len(gm)), gm.spec,

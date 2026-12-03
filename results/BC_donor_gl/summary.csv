@@ -1,0 +1,8 @@
+,,,macro_auprc,macro_auprc,macro_f1,macro_f1,balanced_acc,balanced_acc
+,,,mean,std,mean,std,mean,std
+split,method,k,,,,,,
+heldout_donors,grouplasso,10,0.9014,0.0366,0.8452,0.046,0.8446,0.0472
+heldout_donors,grouplasso,25,0.9873,0.0037,0.9561,0.0071,0.9554,0.0077
+heldout_donors,grouplasso,50,0.9969,0.0006,0.9798,0.0018,0.9795,0.0017
+heldout_donors,grouplasso,100,0.9984,0.0005,0.9862,0.0023,0.9863,0.0024
+heldout_donors,grouplasso,200,0.9987,0.0005,0.9882,0.0012,0.9881,0.0012

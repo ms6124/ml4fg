@@ -1,0 +1,13 @@
+,,,macro_auprc,macro_auprc,macro_f1,macro_f1,balanced_acc,balanced_acc
+,,,mean,std,mean,std,mean,std
+split,method,k,,,,,,
+heldout_donors,concrete,10,0.9361,0.0129,0.8801,0.0156,0.8791,0.0153
+heldout_donors,concrete,25,0.9914,0.0018,0.9637,0.0041,0.9635,0.0041
+heldout_donors,concrete,50,0.997,0.0006,0.98,0.0028,0.9799,0.0028
+heldout_donors,concrete,100,0.9983,0.0004,0.9853,0.0022,0.9852,0.0023
+heldout_donors,concrete,200,0.9986,0.0004,0.9879,0.0014,0.9878,0.0015
+heldout_donors,concrete_mlp,10,0.9414,0.012,0.8811,0.0159,0.8868,0.015
+heldout_donors,concrete_mlp,25,0.9922,0.0018,0.9642,0.0045,0.9653,0.0045
+heldout_donors,concrete_mlp,50,0.997,0.0006,0.9794,0.0023,0.9798,0.0023
+heldout_donors,concrete_mlp,100,0.9982,0.0006,0.985,0.002,0.9852,0.002
+heldout_donors,concrete_mlp,200,0.9984,0.0005,0.9869,0.0022,0.9871,0.0022

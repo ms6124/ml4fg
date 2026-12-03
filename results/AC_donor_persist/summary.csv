@@ -1,0 +1,6 @@
+,,,macro_auprc,macro_auprc,macro_f1,macro_f1,balanced_acc,balanced_acc
+,,,mean,std,mean,std,mean,std
+split,method,k,,,,,,
+heldout_donors,persist,10,0.4786,0.0288,0.4476,0.026,0.4451,0.0237
+heldout_donors,persist,25,0.8117,0.0291,0.7475,0.0259,0.7373,0.0269
+heldout_donors,persist,50,0.9302,0.0041,0.8731,0.0029,0.8667,0.0039

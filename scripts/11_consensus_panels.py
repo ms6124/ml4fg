@@ -7,7 +7,7 @@ on Wang 2022, which was never used for selection: an L2 LR is fit on HRCA cells 
 to Wang, exactly as in the benchmark.
 
 Usage: python scripts/11_consensus_panels.py --run major_donor_final --ks 25 50 \
-           --methods de concrete concrete_deinit hvg
+           --methods de concrete grouplasso hvg
 Output: results/<run>/consensus_panels.csv  (method, k, rank, gene, frequency)
         results/<run>/consensus_wang.csv    (major task only)
 """
@@ -31,7 +31,7 @@ from retpanel.preprocess import Scaler, lognorm
 p = argparse.ArgumentParser()
 p.add_argument("--run", required=True)
 p.add_argument("--ks", type=int, nargs="+", default=[50])
-p.add_argument("--methods", nargs="+", default=["de", "hvg", "concrete", "concrete_deinit"])
+p.add_argument("--methods", nargs="+", default=["de", "hvg", "concrete", "grouplasso", "persist"])
 p.add_argument("--train-cap", type=int, default=150, help="HRCA cells per (donor, class) for the final LR")
 args = p.parse_args()
 

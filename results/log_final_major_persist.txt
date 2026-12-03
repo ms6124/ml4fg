@@ -1,0 +1,110 @@
+[major_donor_persist] 272,687 cells, 35,449 genes, 9 classes, 104 donors
+/Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/src/retpanel/splits.py:23: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  per_donor = pd.Series(fold).groupby(obs["donor_id"].values).nunique()
+
+=== fold 0: train 216,671 cells / 83 donors; test 56,016 cells / 21 donors (71s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  PERSIST
+using CrossEntropyLoss, starting with lam = 0.0001
+lam = 0.000100 yielded 87 genes
+Reinitializing model for next iteration
+next attempt is lam = 0.000015
+lam = 0.000015 yielded 354 genes
+done, lam = 0.000015 yielded 354 genes
+done, selected 10 genes
+done, selected 25 genes
+done, selected 50 genes
+  PERSIST done in 3607s
+         persist k=  10  macro-auPR=0.8749  macro-F1=0.8379  | Wang auPR=0.6895
+         persist k=  25  macro-auPR=0.9950  macro-F1=0.9739  | Wang auPR=0.8752
+         persist k=  50  macro-auPR=0.9986  macro-F1=0.9896  | Wang auPR=0.8835
+
+=== fold 1: train 217,145 cells / 83 donors; test 55,542 cells / 21 donors (3709s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  PERSIST
+using CrossEntropyLoss, starting with lam = 0.0001
+lam = 0.000100 yielded 84 genes
+Reinitializing model for next iteration
+next attempt is lam = 0.000015
+lam = 0.000015 yielded 310 genes
+done, lam = 0.000015 yielded 310 genes
+done, selected 10 genes
+done, selected 25 genes
+done, selected 50 genes
+  PERSIST done in 3299s
+         persist k=  10  macro-auPR=0.8605  macro-F1=0.8315  | Wang auPR=0.6758
+         persist k=  25  macro-auPR=0.9840  macro-F1=0.9560  | Wang auPR=0.8749
+         persist k=  50  macro-auPR=0.9976  macro-F1=0.9870  | Wang auPR=0.9225
+
+=== fold 2: train 219,982 cells / 84 donors; test 52,705 cells / 20 donors (7040s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  PERSIST
+using CrossEntropyLoss, starting with lam = 0.0001
+lam = 0.000100 yielded 93 genes
+Reinitializing model for next iteration
+next attempt is lam = 0.000016
+lam = 0.000016 yielded 319 genes
+done, lam = 0.000016 yielded 319 genes
+done, selected 10 genes
+done, selected 25 genes
+done, selected 50 genes
+  PERSIST done in 3334s
+         persist k=  10  macro-auPR=0.9045  macro-F1=0.8632  | Wang auPR=0.7586
+         persist k=  25  macro-auPR=0.9940  macro-F1=0.9708  | Wang auPR=0.8683
+         persist k=  50  macro-auPR=0.9990  macro-F1=0.9903  | Wang auPR=0.9274
+
+=== fold 3: train 217,388 cells / 83 donors; test 55,299 cells / 21 donors (10404s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  PERSIST
+using CrossEntropyLoss, starting with lam = 0.0001
+lam = 0.000100 yielded 92 genes
+Reinitializing model for next iteration
+next attempt is lam = 0.000016
+lam = 0.000016 yielded 378 genes
+done, lam = 0.000016 yielded 378 genes
+done, selected 10 genes
+done, selected 25 genes
+done, selected 50 genes
+  PERSIST done in 9046s
+         persist k=  10  macro-auPR=0.8567  macro-F1=0.7829  | Wang auPR=0.6977
+         persist k=  25  macro-auPR=0.9872  macro-F1=0.9569  | Wang auPR=0.8597
+         persist k=  50  macro-auPR=0.9974  macro-F1=0.9834  | Wang auPR=0.8941
+
+=== fold 4: train 219,562 cells / 83 donors; test 53,125 cells / 21 donors (19480s)
+/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/functools.py:934: ImplicitModificationWarning: Transforming to str index.
+  return dispatch(args[0].__class__)(*args, **kw)
+  PERSIST
+using CrossEntropyLoss, starting with lam = 0.0001
+lam = 0.000100 yielded 88 genes
+Reinitializing model for next iteration
+next attempt is lam = 0.000015
+lam = 0.000015 yielded 331 genes
+done, lam = 0.000015 yielded 331 genes
+done, selected 10 genes
+done, selected 25 genes
+done, selected 50 genes
+  PERSIST done in 3178s
+         persist k=  10  macro-auPR=0.9063  macro-F1=0.8608  | Wang auPR=0.7175
+         persist k=  25  macro-auPR=0.9926  macro-F1=0.9659  | Wang auPR=0.8766
+         persist k=  50  macro-auPR=0.9990  macro-F1=0.9901  | Wang auPR=0.9338
+
+                           macro_auprc         macro_f1         balanced_acc        
+                                 mean     std     mean     std         mean     std
+split          method  k                                                           
+heldout_donors persist 10      0.8806  0.0236   0.8353  0.0324       0.8309  0.0321
+                       25      0.9906  0.0047   0.9647  0.0081       0.9635  0.0128
+                       50      0.9983  0.0007   0.9881  0.0030       0.9872  0.0039
+wang2022       persist 10      0.7078  0.0322   0.6603  0.0410       0.6730  0.0161
+                       25      0.8709  0.0070   0.8235  0.0101       0.8154  0.0044
+                       50      0.9123  0.0221   0.8818  0.0185       0.8493  0.0202
+
+pooled OOF (donor-bootstrap 95% CI):
+  method  k seed  pooled_macro_auprc  ci_lo  ci_hi
+persist 10                   0.8943 0.8802 0.9037
+persist 25                   0.9907 0.9872 0.9937
+persist 50                   0.9982 0.9972 0.9989
+done in 22712s -> /Users/skysunmingyang/Documents/Columbia-F26/w4762/ml4fg/results/major_donor_persist

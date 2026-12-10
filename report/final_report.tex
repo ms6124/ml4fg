@@ -34,14 +34,8 @@
     {\normalfont\normalsize\bfseries}}
 \makeatother
 
-% Red placeholders for anything that still needs final results. Delete before submitting:
-% grep -n 'todo' final_report.tex should return only this definition.
+% Red placeholder. Before submitting, `grep -n todo final_report.tex` should return only this line.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-% Include a figure if it exists (in figures/ or ../figures/), else draw a labelled placeholder,
-% so the report compiles before every result is in.
-\newcommand{\maybefig}[2]{\IfFileExists{figures/#2}{\includegraphics[#1]{#2}}{%
-  \IfFileExists{../figures/#2}{\includegraphics[#1]{#2}}{%
-  \fbox{\parbox[c][3cm]{0.8\textwidth}{\centering\vfill\todo{figure #2 not generated yet}\vfill}}}}}
 
 \usepackage{titling}
 \setlength{\droptitle}{-4em}
@@ -61,64 +55,64 @@
 Targeted spatial transcriptomics measures only a few dozen to a few hundred genes, so the
 gene panel must be chosen before the experiment. We asked how small a panel can identify
 human retinal cell types in donors and labs it was not selected on. We trained a concrete
-(Gumbel-softmax) gene selector, optionally with a donor-adversarial head, on the Human
-Retina Cell Atlas (104 donors) and compared it with same-size panels of differentially
-expressed (DE), highly variable and random genes, a 3{,}000-gene classifier, and
-\todo{TranscriptFormer embeddings}. We evaluated on held-out donors, a held-out lab, and an
-independent multiome dataset. Major cell classes were easy: a 25-gene DE panel reached
-macro area under the precision--recall curve (auPR) 0.996 on held-out donors. The external
-dataset and fine subtypes exposed real differences. \todo{One sentence on concrete vs DE
-across k and tasks, with the paired-bootstrap result.} \todo{One sentence on the donor
-adversary and the donor probe.} \todo{One sentence on ATAC support of learned vs DE panels.}
-Code is available at \todo{GitHub URL}.
+(Gumbel-softmax) gene selector on the Human Retina Cell Atlas (HRCA, 104 donors) and compared
+it with same-size panels from differential expression (DE), variance, random choice, group
+lasso and PERSIST. Major cell classes were easy within the atlas: a 25-gene DE panel reached
+a macro area under the precision--recall curve (auPR) of 0.996 on held-out donors. Fine
+subtypes and an independent dataset separated the methods. At 50 genes the learned panel beat
+DE on bipolar, ganglion and amacrine subtypes in all three seeds, by up to 0.0124 auPR
+(0.538 vs.\ 0.368 for amacrine subtypes at 10 genes). Every 50-gene panel carried far less
+donor information than all 3{,}000 genes, and a donor adversary removed more only at a cost in
+accuracy. Panel genes had cell-type-specific open chromatin, but learned panels were no better
+supported than DE panels. Code: \url{https://github.com/ms6124/ml4fg}.
 \end{abstract}
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
 
-Single-cell RNA sequencing measures thousands of genes per cell and is the standard way to
-define cell types. Targeted spatial transcriptomics also records where each cell sits in the
-tissue, but it detects only the genes for which probes were designed before the experiment.
-Choosing this gene panel is a key design decision. The panel must be small, yet still tell
-cell types apart in new samples from other donors and labs. The retina is a good test case.
-Its cell types are well catalogued, from six major neuronal classes and glia down to more
-than 100 subtypes, and large single-cell atlases now span many donors~\cite{li2026}.
+Single-cell RNA sequencing (scRNA-seq) measures thousands of genes per cell and is the
+standard way to define cell types. Targeted spatial transcriptomics also records where each
+cell sits in the tissue, but it detects only the genes for which probes were designed before
+the experiment. The panel must be small, yet still tell cell types apart in new samples from
+other donors and labs. The retina is a good test case. Its cell types are well catalogued,
+from six major neuronal classes and glia down to more than 100 subtypes, and the HRCA now
+spans 104 donors~\cite{li2026}.
 
 We asked \emph{how small a gene panel can reliably identify human retinal cell types across
 donors and labs}, and whether the selected genes make biological sense: do they match known
-markers, and is their chromatin more accessible in the cell types they mark?
+markers, and is their chromatin more open in the cell types they mark?
 
-Gene panels are usually built from differential expression (DE): the top marker genes of
-each cell type. Learned selectors instead choose genes jointly for a prediction task. The
-concrete autoencoder~\cite{abid2019} makes feature selection differentiable with a
+\textbf{Related work.} Gene panels are usually built from DE, the top marker genes of each
+cell type. Several methods choose panels from scRNA-seq data instead. geneBasis~\cite{missarova2021}
+adds genes greedily, without labels, until the panel's nearest-neighbour graph matches that of
+the whole transcriptome. SpaPROS~\cite{kuemmerle2024} combines a principal component screen with
+decision trees to pick genes that both classify cell types and capture variation within them.
+The concrete autoencoder~\cite{abid2019} makes feature selection differentiable with a
 Gumbel-softmax relaxation~\cite{jang2017}, and PERSIST~\cite{covert2023} applies a similar
-idea to spatial panel design. Pretrained single-cell models such as
-TranscriptFormer~\cite{pearce2025} and Pan-human Azimuth~\cite{azimuth2026} offer another
-route to annotation that needs no panel at all. \todo{One or two sentences on what these
-prior works did not test that we do: cross-donor and cross-lab transfer, subtypes, and
-chromatin support.}
+relaxation to spatial panel design. These methods were mostly scored on cells from the same
+donors and studies used for selection. None tested transfer to new labs or chromatin support.
 
-Our contributions are:
+\textbf{What we did.} We used existing atlases and published selection methods (concrete
+selection, PERSIST, group lasso). Our contributions were:
 \begin{itemize}
-\item a benchmark of learned and DE-based gene panels of 10--200 genes on held-out donors,
-a held-out lab and an independent dataset, for major classes and for bipolar (BC), retinal
-ganglion (RGC) and amacrine (AC) subtypes;
-\item a concrete selector with a class-conditional donor-adversarial head and a DE warm
-start, and a direct test of how much donor information each panel carries;
-\item a test of whether learned panels are better supported by cell-type-specific chromatin
-accessibility than DE panels of the same size.
+\item a benchmark of six panel-selection methods at 10--200 genes on held-out donors, a
+held-out lab and an independent dataset, for 9 major classes and for bipolar (BC), retinal
+ganglion (RGC) and amacrine (AC) subtypes, with paired donor-level statistics;
+\item fixes that made concrete selection train reliably on small, imbalanced tasks, and a
+class-conditional donor adversary for it;
+\item a probe of how much donor identity each panel carries, and a test of whether learned
+panels have stronger cell-type-specific chromatin accessibility than DE panels.
 \end{itemize}
 
 \begin{figure}[t]
 \centering
-\fbox{\parbox[c][4.2cm]{0.9\textwidth}{\centering\vfill
-\todo{Figure 1: overview cartoon. HRCA (104 donors) $\rightarrow$ 3{,}000 HVGs $\rightarrow$
-gene selector (DE / concrete / concrete + donor adversary) $\rightarrow$ $k$-gene panel
-$\rightarrow$ same logistic regression $\rightarrow$ evaluate on held-out donors, held-out
-lab, Wang 2022. Side branch: panel genes $\rightarrow$ Wang ATAC promoter accessibility.
-Draw in PowerPoint/draw.io, export as PDF. The slide-3 diagram in the deck is a starting
-point.}\vfill}}
-\caption{\textbf{Overview.} \todo{caption}}
+\includegraphics[width=\textwidth]{fig1_overview.pdf}
+\caption{\textbf{Study overview.} \textbf{a}, We built four classification tasks from the
+HRCA single-nucleus atlas. \textbf{b}, Each method chose $k$ of 3{,}000 highly variable genes.
+The concrete selector learns $k$ soft one-hot rows jointly with a classifier, optionally
+against a donor adversary. \textbf{c}, Every panel was scored by the same logistic regression
+on three held-out sets, and its genes were checked against chromatin accessibility, known
+markers and Azimuth labels.}
 \label{fig:overview}
 \end{figure}
 
@@ -127,182 +121,238 @@ point.}\vfill}}
 
 \subsection{Data}
 
-We downloaded both datasets as h5ad files from CZ CELLxGENE~\cite{cellxgene2025}. The HRCA
-single-nucleus RNA sequencing (snRNA-seq) file holds 3{,}177{,}310 nuclei from 104 donors,
-from six studies in two labs: Chen lab (Baylor, 87 donors) and Shekhar lab (Harvard, 17
-donors). Fine subtype labels come from separate HRCA BC, AC and RGC files, joined on the
-shared cell identifier. Wang et al.~\cite{wang2022} profiled 51{,}645 nuclei from 4 donors
-with paired RNA and assay for transposase-accessible chromatin (ATAC-seq). Their file stores
-only $\log(1+\mathrm{CP10k})$ values (counts per 10{,}000), so we recovered integer counts
-by inverting the transform and dividing each cell by its smallest nonzero value. For ATAC we
-used the authors' per-cell-type fragment files (13 cell types, GEO GSE196235).
+We downloaded both datasets from CZ CELLxGENE~\cite{cellxgene2025}. The HRCA single-nucleus
+RNA sequencing (snRNA-seq) file holds 3{,}177{,}310 nuclei from 104 donors in two labs: Chen
+lab (Baylor, 87 donors) and Shekhar lab (Harvard, 17 donors). Fine subtype labels came from the
+HRCA BC, AC and RGC files, joined on the shared cell identifier. Wang et al.~\cite{wang2022}
+profiled 51{,}645 nuclei from 4 donors with paired RNA and assay for transposase-accessible
+chromatin (ATAC-seq). For ATAC we used the authors' per-cell-type fragment files (13 cell
+types, GEO GSE196235).
 
-We mapped Cell Ontology labels to 9 major classes shared by both datasets: rod, cone, BC,
-AC, horizontal cell (HC), RGC, M\"uller glia (MG), astrocyte and microglia. For quality
-control (QC), we kept cells with at least 300 detected genes and at most 10\% mitochondrial
-reads, and removed doublets with Scrublet~\cite{wolock2019} per donor. We kept the 35{,}449
-Ensembl genes shared by both datasets. The datasets share no donors. To balance classes, we
-capped the major task at 400 cells per (donor, class) and the subtype tasks at 60 cells per
-(donor, subtype), keeping subtypes with at least 300 atlas cells. This left 272{,}687 cells
-for the major task and 68{,}700, 20{,}080 and 185{,}778 cells for 14 BC, 10 RGC and 71 AC
-subtypes (Appendix Table~\ref{tab:data}).
+The Wang file stores only $\log(1+\mathrm{CP10k})$ values (counts per 10{,}000). We recovered
+counts by inverting the transform and dividing each cell by its smallest nonzero value. This is
+correct only if that value is one unique molecular identifier (UMI). After division, every value
+in every cell was within $6.45\times10^{-4}$ of an integer. If a cell's smallest count were $m>1$
+UMIs, all of its roughly 1{,}400 detected genes would need counts divisible by $m$, which is
+implausible. The recovered depth (median 2{,}649 UMIs) was about half that of HRCA (5{,}592).
+
+We mapped Cell Ontology labels to 9 major classes shared by both datasets: rod, cone, BC, AC,
+horizontal cell (HC), RGC, M\"uller glia (MG), astrocyte and microglia. For quality control we
+kept cells with at least 300 detected genes and at most 10\% mitochondrial reads, and removed
+doublets with Scrublet~\cite{wolock2019}. To balance classes, we capped the major task at 400
+cells per donor and class, and the subtype tasks at 60 cells per donor and subtype. This left
+272{,}687 cells for the major task and 68{,}700, 20{,}080 and 185{,}778 cells for 14 BC, 10 RGC
+and 71 AC subtypes (Appendix Table~\ref{tab:data}).
 
 \subsection{Evaluation}
 
-All methods shared the same 5-fold donor-grouped stratified cross-validation, so each
-donor's cells fell in exactly one test fold. Everything data-dependent (highly variable
-genes (HVGs), z-score parameters, DE rankings, learned panels) was fit on training donors
-only. Inputs were $\log(1+\mathrm{CP10k})$ of 3{,}000 seurat-v3 HVGs~\cite{stuart2019},
-z-scored and clipped at $\pm10$. We also trained on Chen-lab donors and tested on the 17
-Shekhar-lab donors (lab split), and applied each major-task model to Wang without retraining.
-Every panel was scored with the same L2 multinomial logistic regression (LR) on its $k$ genes,
-so differences reflect the genes, not the classifier. The primary metric was macro
-one-vs-rest auPR. Differences between methods were tested with a paired donor bootstrap
-(1{,}000 resamples of donors, both methods scored on the same resample).
+All methods shared the same 5-fold donor-grouped stratified cross-validation. Everything fit to
+data (highly variable genes (HVGs), z-scores, DE rankings, learned panels) used training donors
+only. Inputs were $\log(1+\mathrm{CP10k})$ of 3{,}000 HVGs~\cite{stuart2019}, z-scored. We also
+trained on Chen-lab donors and tested on the 17 Shekhar-lab donors (lab split), and applied each
+major-task model to Wang without retraining. Every panel was scored with the same L2-penalized
+multinomial logistic regression (LR) on its $k$ genes, so differences reflect the genes, not
+the classifier. The main metric was macro one-vs-rest auPR. We compared methods with a paired
+donor bootstrap (1{,}000 resamples of donors, both methods scored on each resample).
 
 \subsection{Gene panels}
 
-\textbf{Baselines.} (i) LR on all 3{,}000 HVGs. (ii) Panels of $k\in\{10,25,50,100,200\}$
-genes from the same HVGs: \emph{random} (3 seeds); \emph{HVG}, the top $k$ by variance rank;
-and \emph{DE}, from Wilcoxon one-vs-rest tests in scanpy~\cite{wolf2018}, taking each
-class's top up-regulated genes round-robin until $k$ distinct genes are chosen.
-\todo{PERSIST, if run.}
+\textbf{Baselines.} (i) LR on all 3{,}000 HVGs (full LR). (ii) Panels of
+$k\in\{10,25,50,100,200\}$ genes: \emph{random} (3 seeds), \emph{HVG} (top $k$ by variance),
+and \emph{DE}, from Wilcoxon one-vs-rest tests in scanpy~\cite{wolf2018}, taking each class's
+top up-regulated genes in turn until $k$ distinct genes were chosen. (iii) \emph{Group lasso}:
+multinomial LR with an L2 penalty on each gene's weights across classes~\cite{yuan2006}, solved
+along a decreasing penalty path with FISTA~\cite{beck2009}. For each $k$ we kept the $k$ genes with
+the largest weights at the first penalty that selected at least $k$ genes.
+(iv) \emph{PERSIST}~\cite{covert2023}, run with the authors' supervised recipe for $k\le50$.
 
-\textbf{Concrete selector.} The selector has $k$ rows, each a categorical distribution over
-the $G$ genes with logits $\boldsymbol\ell_j$. During training the selected features are
-$\mathbf{x}^\top\mathrm{softmax}((\boldsymbol\ell_j+\mathbf{g})/T)$, where $\mathbf{g}$ is
-Gumbel noise, and feed a 2-layer multilayer perceptron (MLP) with 256 units. At evaluation
-each row takes its argmax gene. A penalty on any gene's total selection mass above 1
-discourages duplicates. Following~\cite{abid2019} exactly (one learning rate, $T$ annealed
-from 10 to 0.01) collapsed to the majority class, because the logits could not sharpen before
-the selection hardened. Three changes fixed this: a separate learning rate for the logits
-($5\times10^{-2}$); starting at $T_0=2$ and finishing the anneal at 75\% of training; and
-inverse-frequency class weights. We trained 3 seeds per setting for 30 epochs.
+\textbf{Concrete selector.} The selector has $k$ rows, each a softmax over the 3{,}000 genes.
+During training each row passes a Gumbel-softmax mixture of genes~\cite{jang2017} to a 2-layer
+multilayer perceptron (MLP), and at test time each row takes its top gene. A penalty discourages
+two rows from picking the same gene. The published recipe~\cite{abid2019} collapsed to the
+majority class in our hands. A separate learning rate for the selection logits
+($5\times10^{-2}$), a temperature annealed from 2 to 0.01 over 75\% of training, and
+inverse-frequency class weights fixed this. These settings were set during the interim stage and
+frozen before the final runs. The final runs then exposed undertraining on small tasks: 30
+epochs gave the RGC selector only 480 optimizer steps. We therefore set a minimum of 4{,}000
+steps, chosen among 0, 2{,}000, 4{,}000 and 8{,}000 on an inner validation split of the training
+donors of fold~0 only. We trained 3 seeds per setting. We also tried starting each row on a DE
+gene. That variant stayed pinned to the DE panel, so we dropped it.
 
-\textbf{DE warm start.} In the DE-initialized variant, row $j$'s logits start peaked on the
-$j$-th gene of the DE panel (logit gap 20, about 90\% of the row's mass at $T_0$), so
-training starts from the DE panel and moves away only if that helps.
-
-\textbf{Donor adversary.} A donor classifier sees the selected genes and the true class, and
-is connected through gradient reversal~\cite{ganin2016} with weight $\lambda$. Conditioning on
-class means only donor signal beyond class composition is penalized. We swept
+\textbf{Donor adversary.} A donor classifier saw the selected genes and the true cell class,
+and was connected through gradient reversal~\cite{ganin2016} with weight $\lambda$. Giving it
+the class means only donor signal beyond class composition is penalized. We swept
 $\lambda\in\{0, 0.1, 0.3, 1, 3\}$ on the lab split.
 
 \subsection{Post-hoc analyses}
 
-\textbf{Donor probe.} The adversary's own accuracy is a poor measure of donor information,
-since the selector is trained against it. For each frozen panel we instead trained a fresh
-LR to predict the donor from the panel genes, within each cell class, on the held-out donors
-of that fold (half of each donor's cells for training, half for testing). We report
-$(\mathrm{bacc}-c)/(1-c)$, where bacc is balanced accuracy and $c$ the chance level, so 0
-means no donor signal and 1 means donors are fully identifiable.
+\textbf{Donor probe.} For each frozen panel we trained a fresh LR to predict the donor from the
+panel genes, within each cell class, on held-out donors (half of each donor's cells to train,
+half to test). We report $(\mathrm{bacc}-c)/(1-c)$, where bacc is balanced accuracy and $c$ is
+chance, so 0 means donors cannot be told apart and 1 means they are fully identifiable.
 
-\textbf{Chromatin support.} For each panel gene we took its target class (highest mean RNA
-expression in HRCA) and computed its promoter specificity: $\log_2$ accessibility within
-$\pm2$\,kb of the transcription start site in the target class minus the mean over the other
-classes, from Wang pseudobulk ATAC. Because nearly any marker passes this check, we compared
-learned panels with the DE panel of the same size and fold (label-permutation test), and with
-expression-matched random genes (each gene replaced by a random HVG of the same expression
-decile).
+\textbf{Chromatin support.} For each panel gene we took its target class (highest mean HRCA
+expression) and computed promoter specificity: $\log_2$ accessibility within 2\,kb of the
+transcription start site in the target class minus the mean over other classes, from Wang
+pseudobulk ATAC. We compared each panel with 2{,}000 sets of expression-matched random genes
+(same expression decile) and with the same-size DE panel of the same fold (label-permutation
+test, 2{,}000 permutations).
 
-\textbf{Marker overlap and consensus panels.} We measured precision@$k$ against a list of
-canonical retinal markers \todo{cite marker source}. Because learned panels vary between
-folds, we also built a consensus panel from the $k$ genes selected most often across folds
-and seeds, and scored it on Wang.
+\textbf{Labels and markers.} We checked which of our classes map to a single label of
+Pan-human Azimuth~\cite{azimuth2026}, a pretrained annotator. We also counted how many of 69
+canonical retinal markers (listed in the repository) each panel recovered.
 
 % ---------------------------------------------------------------------------
 \section{Results}
 
-\subsection{Major classes are easy within the atlas but not across labs}
+\subsection{Major classes are easy within the atlas but harder on new data}
 
-The full LR reached macro auPR 1.000 on held-out donors and on the held-out lab, and a 25-gene
-DE panel already reached 0.996. On Wang the full model dropped to 0.967, and small panels
-dropped more: DE scored 0.786, 0.901 and 0.943 at $k=10$, 25 and 50 (Fig.~\ref{fig:bench}a).
-The loss was concentrated in rare glia. At $k=50$, Wang microglia reached 0.75 auPR with the
-DE panel and 0.71 with the concrete panel (0.89 with all genes), while every neuronal class
-stayed at or above 0.95. HVG panels at $k=50$ largely missed Wang cones (auPR 0.51), so picking
-genes per class beat picking by variance. \todo{Update with final concrete curve and the
-consensus panel's Wang score.}
+Major classes were nearly solved within HRCA. The full LR reached macro auPR 1.00 on held-out
+donors and on the held-out lab, and a 25-gene DE panel reached 0.996. On Wang the full LR
+dropped to 0.967, and small panels dropped more (Fig.~\ref{fig:bench}a). At $k=10$ the concrete
+panel scored 0.804 and DE 0.786, and at $k=50$ they scored 0.947 and 0.943. The paired donor
+bootstrap favoured concrete over DE on Wang at $k=50$ in all three seeds (difference 0.0088 to
+0.0147, 95\% confidence intervals (CIs) above 0), but Wang has only 4 donors, so these intervals
+are optimistic. Group lasso scored 0.950 and PERSIST 0.912. Ranking genes by variance failed
+on cones (Wang auPR 0.06 at $k=25$ and 0.51 at $k=50$) because cone genes are not among the most
+variable.
 
 \begin{figure}[t]
 \centering
-\maybefig{width=\textwidth}{final_bench.png}
-\caption{\textbf{Panel size vs error.} $1-$macro auPR (log scale, lower is better) against
-panel size, mean $\pm$ s.d.\ over 5 donor folds \todo{and 3 seeds}. \textbf{a}, major classes
-on Wang 2022 without retraining. \textbf{b--d}, subtypes on held-out HRCA donors. Dashed: the
-3{,}000-gene LR.}
+\includegraphics[width=\textwidth]{final_bench.png}
+\caption{\textbf{Panel size vs.\ error.} $1-$macro auPR (log scale, lower is better) against
+panel size $k$. Mean $\pm$ s.d.\ over 5 donor folds (and 3 seeds for concrete). \textbf{a},
+major classes on Wang 2022 without retraining. \textbf{b--d}, subtypes on held-out HRCA donors.
+Dashed: full LR on 3{,}000 genes. PERSIST was run up to $k=50$.}
 \label{fig:bench}
 \end{figure}
 
-\subsection{Learned panels beat DE only on some subtype tasks}
-
-At $k=50$, the learned selector matched DE on BC subtypes, beat it on AC subtypes (0.955 vs.\
-0.944) and lost on RGC subtypes (0.905 vs.\ 0.954). For AC, round-robin DE allots fewer than
-one gene to each of the 71 classes, while a learned panel can use genes that separate several
-subtypes at once. RGC has the least training data (about 16k cells per fold) and is dominated
-by midget cells. \todo{Report the paired differences at every $k$ (Fig.~\ref{fig:paired}),
-whether the DE warm start closes the RGC gap, and the lab-split subtype results.}
+Per-class scores showed where the loss came from (Fig.~\ref{fig:perclass}). At $k=50$ every
+neuronal class and MG reached auPR 0.956 or more with both concrete and DE panels. The two
+rarest classes dropped: astrocytes to 0.889 (full LR 0.917) and microglia to 0.735 with concrete
+and 0.748 with DE (full LR 0.888). Wang has only 232 astrocytes and 231 microglia, and its
+nuclei have half the depth of HRCA, so the few genes that mark these classes are often not
+detected.
 
 \begin{figure}[t]
 \centering
-\maybefig{width=0.8\textwidth}{final_paired.png}
-\caption{\textbf{Learned vs DE panels.} Difference in macro auPR (learned $-$ DE) with paired
-donor-bootstrap 95\% confidence intervals, one marker per seed. \todo{finalize}}
+\includegraphics[width=\textwidth]{final_wang_per_class.png}
+\caption{\textbf{Per-class auPR on Wang 2022.} Classes are sorted by Wang cell count. Each cell
+is the mean over 5 fold models (and 3 seeds for concrete). Right: full LR on 3{,}000 genes.}
+\label{fig:perclass}
+\end{figure}
+
+\subsection{Learned panels beat marker panels on every subtype task}
+
+On subtypes the learned panel beat DE at $k=50$ on all three tasks and in all three seeds, with
+paired CIs above 0 (Fig.~\ref{fig:paired}). The gain was smallest for BC (0.997 vs.\ 0.996)
+and larger for RGC (0.963 vs.\ 0.955) and AC (0.956 vs.\ 0.944). It grew as panels shrank. For
+AC, concrete scored 0.878 vs.\ 0.804 at $k=25$ and 0.538 vs.\ 0.368 at $k=10$. With 71 AC
+subtypes, DE gives each subtype less than one gene, while a learned panel can use genes that
+separate several subtypes at once. The selector's own MLP did even better on AC (0.968 at
+$k=50$), so a non-linear classifier gets more from the same genes. Group lasso also beat DE at
+$k=50$ on all three subtype tasks, while PERSIST fell below DE on all three.
+
+At the interim stage the learned panel lost to DE on RGC (0.905 vs.\ 0.954). That loss came
+from too few training steps, not from the method: with the 4{,}000-step minimum it won.
+
+On the lab split, gains held for BC in all 3 seeds, for RGC in 2 of 3 seeds and for AC in 1 of
+3 seeds (paired CIs above 0). The lab split has only 17 test donors, so its intervals are wide.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{final_paired.png}
+\caption{\textbf{Learned panels vs.\ DE at $k=50$.} Difference in macro auPR (method $-$ DE)
+with paired donor-bootstrap 95\% CIs. One marker per seed for concrete. Rows 1--3: Wang 2022
+(4 donors). Other rows: held-out HRCA donors.}
 \label{fig:paired}
 \end{figure}
 
-\subsection{Panels carry little donor information, and the adversary adds little}
+\subsection{Small panels carry little donor information, and the adversary costs accuracy}
 
-\todo{Donor probe (Fig.~\ref{fig:donor}): how identifiable donors are from DE, HVG and
-learned panels compared with all 3{,}000 HVGs. Then the $\lambda$ sweep on the lab split
-(Appendix Fig.~\ref{fig:lambda}). Interim: with $\lambda=1$, performance was unchanged or
-slightly lower, and the gain on Wang (0.946 vs.\ 0.944) was within fold-to-fold noise.}
+All 3{,}000 genes identified donors well within a cell class (normalized score 0.724 for major
+classes and 0.824 for RGC subtypes, Fig.~\ref{fig:donor}). Every selected 50-gene panel scored
+far lower, 0.17 to 0.41. Part of this drop is simply fewer features, since random 50-gene panels
+scored lowest (0.090 for major classes). The learned panel carried as much donor information as
+DE (0.299 for both on major classes), so learning did not add donor signal.
+
+The donor adversary lowered donor identifiability further, from 0.259 at $\lambda=0$ to 0.169
+at $\lambda=3$, but at a cost (Appendix Fig.~\ref{fig:lambda}). Held-out-lab auPR fell from
+0.999 to 0.994 and Wang auPR from 0.949 to 0.924. A small weight ($\lambda=0.1$) gave Wang
+0.951, within seed-to-seed noise of no adversary. Removing donor signal did not help transfer
+to a new dataset.
 
 \begin{figure}[t]
 \centering
-\maybefig{width=0.9\textwidth}{final_donor_probe.png}
-\caption{\textbf{Donor information in each panel ($k=50$).} Normalized balanced accuracy of a
-donor classifier trained on held-out donors, within cell class. 0 = chance. \todo{finalize}}
+\includegraphics[width=\textwidth]{final_donor_probe.png}
+\caption{\textbf{Donor information in each 50-gene panel.} Normalized balanced accuracy of a
+donor classifier trained within cell class on held-out donors (0 = chance, 1 = perfect).
+Mean $\pm$ s.d.\ over folds. conc.: concrete.}
 \label{fig:donor}
 \end{figure}
 
-\subsection{Selected genes and chromatin support}
+\subsection{Panel genes have cell-type-specific open chromatin}
 
-Learned panels were less stable than DE panels. Across folds at $k=50$, DE panels were nearly
-identical (mean pairwise Jaccard index 0.90), but concrete panels were not (0.44). In fold~0,
-21 of the 50 concrete genes were also in the DE panel, including canonical markers such as
-\emph{SAG} (photoreceptors), \emph{PTPRC} (microglia) and \emph{CRB1} (MG). The concrete panel
-also picked \emph{GAD1} (GABAergic AC), which DE did not. \todo{Consensus panel, precision@$k$
-against markers, and the ATAC comparison with DE panels (Fig.~\ref{fig:atac}).}
+Every panel's genes had more specific promoter accessibility in their target class than
+expression-matched random genes (mean specificity 1.19 to 1.78 vs.\ about 0.81 for the null,
+$p<0.05$ in every fold, Fig.~\ref{fig:atac}). Learned panels were not better supported than DE
+panels, however. Concrete vs.\ DE permutation $p$-values ranged from 0.093 to 0.997 across 15
+fold--seed pairs. Group lasso at $k=25$ had the highest specificity (1.78 vs.\ 1.19 for DE),
+with $p<0.05$ in 4 of 5 folds.
+
+Learned panels were less stable than DE. At $k=50$ the mean Jaccard index between folds was
+0.90 for DE, 0.83 for group lasso, 0.44 for concrete and 0.26 for PERSIST on major classes. In
+fold~0, 21 of the 50 concrete genes were also in the DE panel, including \emph{SAG}
+(photoreceptors), \emph{PTPRC} (microglia) and \emph{GAD1} (GABAergic AC). Of the 69 canonical
+markers, only about 13 were among the 3{,}000 HVGs. At $k=50$ the concrete and DE panels each
+recovered about 0.31 of those 13. A consensus panel of the 50 genes chosen most often across
+concrete folds and seeds scored 0.925 on Wang, below the per-fold mean of 0.947. Pan-human
+Azimuth labels matched all 9 major classes one to one, but covered our 14 BC subtypes with only
+3 labels and the RGC and AC subtypes with 1 label each. A pretrained general annotator therefore
+cannot replace subtype panels.
 
 \begin{figure}[t]
 \centering
-\maybefig{width=0.8\textwidth}{final_atac.png}
+\includegraphics[width=0.8\textwidth]{final_atac.png}
 \caption{\textbf{Chromatin support.} Mean promoter-accessibility specificity of panel genes
-for their target class, one point per fold and seed. Dotted: expression-matched random genes.
-\todo{finalize}}
+for their target class in Wang ATAC. One point per fold (and seed for concrete). Dotted:
+mean of expression-matched random genes.}
 \label{fig:atac}
 \end{figure}
 
 % ---------------------------------------------------------------------------
 \section{Discussion}
 
-\todo{Did things turn out as expected? Draft points: (1) major classes are nearly solved by
-small DE panels, so the hard and useful problem is transfer across labs and fine subtypes.
-(2) DE is a strong baseline, as the course feedback predicted. Learned selection helps most
-when there are many classes per gene (AC), and needs enough data per class (RGC). (3) Donor
-effects are small compared with cell identity, which explains why the adversary had little
-to remove. (4) Many different gene sets work about equally well, so a consensus panel is more
-useful than any single fold's panel.}
+Some results matched our expectations and some did not. We expected major classes to be easy,
+and they were: 25 DE genes nearly matched 3{,}000 genes within the atlas. The useful problems
+were transfer to a new dataset and fine subtypes. On subtypes, learned selection beat DE
+consistently once trained long enough. The gain was largest where DE is weakest, with many
+classes and few genes. DE was a strong baseline, as the course feedback predicted, and on major
+classes the gains were small.
 
-\todo{Limitations: Wang has only 4 donors and 231 microglia. One external lab. Panels drawn
-from 3{,}000 HVGs. snRNA-seq is not spatial data: a real panel would also face probe
-efficiency and segmentation errors.}
+We expected the donor adversary to improve transfer, and it did not. Within cell class, donor
+effects were small next to cell identity, and 50-gene panels already removed most of them.
+What hurt on Wang was not donor identity but lower depth and rare classes. Microglia and
+astrocytes lost the most, and the adversary cannot recover genes that were not detected.
 
-\todo{Next steps: validate a panel on real spatial data (e.g. retina MERFISH/Xenium), extend
-the ATAC test to subtypes, and try selectors that favour stable panels.}
+We also expected learned panels to be better supported by chromatin than DE panels. They were
+not. Nearly any cell-type-specific gene has open chromatin in its cell type, so this test
+separated panels from random genes but not good panels from each other. Group lasso, which
+favours genes that are strong across many classes, had the most specific promoters.
 
-\todo{Code and data: GitHub URL; processed data on Google Drive.}
+\textbf{Limitations.} Wang has only 4 donors and about 230 cells each of astrocytes and
+microglia, so its bootstrap intervals are optimistic. We tested one external dataset and one
+lab split. Panels were drawn from 3{,}000 HVGs, which excluded most canonical markers.
+snRNA-seq is not spatial data, and a real panel would also face probe efficiency and cell
+segmentation errors. The marker list was compiled by us and is small.
+
+\textbf{Next steps.} Downsampling HRCA counts to Wang-like depth during training would target
+the shift that hurt small panels most. Other next steps are to validate a panel on retinal
+spatial data (for example MERFISH or Xenium), to extend the chromatin test to subtypes, and to
+encourage stable panels, since many gene sets worked about equally well.
+
+\textbf{Code and data.} Code: \url{https://github.com/ms6124/ml4fg}. Processed data:
+\todo{Google Drive link}.
 
 \printbibliography
 
@@ -312,7 +362,7 @@ the ATAC test to subtypes, and try selectors that favour stable panels.}
 
 \begin{table}[h]
 \centering\small
-\caption{Datasets after QC. Medians are per cell. UMI: unique molecular identifier.}
+\caption{Datasets after quality control. Medians are per cell. UMI: unique molecular identifier.}
 \label{tab:data}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -327,6 +377,34 @@ Wang 2022 (external test) & 51{,}504 & 4 & 9 & 1{,}425 & 2{,}649 \\
 \end{tabular}
 \end{table}
 
+\begin{table}[h]
+\centering\small
+\caption{Macro auPR at $k=50$ (mean over folds). Major: held-out donors and Wang 2022.
+Subtypes: held-out donors. Full LR uses all 3{,}000 HVGs.}
+\label{tab:k50}
+\begin{tabular}{lccccc}
+\toprule
+ & Major & Major (Wang) & BC & RGC & AC \\
+\midrule
+Full LR (3{,}000) & 1.00 & 0.967 & 0.999 & 0.982 & 0.982 \\
+Concrete & 0.999 & 0.947 & 0.997 & 0.963 & 0.956 \\
+Group lasso & 0.999 & 0.950 & 0.997 & 0.964 & 0.948 \\
+DE & 0.999 & 0.943 & 0.996 & 0.955 & 0.944 \\
+PERSIST & 0.998 & 0.912 & 0.995 & 0.935 & 0.930 \\
+HVG & 0.964 & 0.887 & 0.990 & 0.936 & 0.875 \\
+Random & 0.681 & 0.446 & 0.274 & 0.283 & 0.130 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{final_lambda.png}
+\caption{\textbf{Donor-adversarial weight.} Macro auPR at $k=50$ against $\lambda$ for
+concrete panels trained on Chen-lab donors. Mean over 3 seeds.}
+\label{fig:lambda}
+\end{figure}
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.8\textwidth]{eda_class_counts.png}
@@ -338,17 +416,10 @@ Wang 2022 (external test) & 51{,}504 & 4 & 9 & 1{,}425 & 2{,}649 \\
 \centering
 \includegraphics[width=0.85\textwidth]{eda_pca_by_class.png}\\[-1pt]
 \includegraphics[width=0.72\textwidth]{eda_pca_variance.png}
-\caption{\textbf{a}, PC1 vs.\ PC2 of HRCA major-task cells plus 20k Wang cells. \textbf{b},
-fraction of each PC's variance explained by class, study/lab and donor within class. Class
-explains 90--96\% of PCs 1--8 and donor less than 10\%.}
+\caption{\textbf{a}, PC1 vs.\ PC2 of HRCA major-task cells plus 20{,}000 Wang cells.
+\textbf{b}, fraction of each principal component's variance explained by class, study or lab,
+and donor within class. Class explains 90--96\% of PCs 1--8 and donor less than 10\%.}
 \label{fig:pca}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-\maybefig{width=0.5\textwidth}{final_lambda.png}
-\caption{Donor-adversarial weight $\lambda$ vs macro auPR at $k=50$. \todo{finalize}}
-\label{fig:lambda}
 \end{figure}
 
 \end{document}

@@ -198,5 +198,5 @@ if d is not None and (d / "atac_panel_scores.csv").exists():
         ax.set_title(f"k = {k}", loc="left", fontsize=9)
         ax.grid(axis="x", visible=False)
     axes[0][0].set_ylabel("promoter accessibility specificity\n(log2, target class vs others)")
-    fig.text(0.99, 0.01, "dotted: expression-matched random genes", ha="right", fontsize=7, color=P.TEXT2)
+    fig.text(0.99, 0.99, "dotted: expression-matched random genes", ha="right", va="top", fontsize=7, color=P.TEXT2)
     save(fig, "final_atac.png")

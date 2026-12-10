@@ -67,10 +67,21 @@ Steps 2 and 3 must run in this order because HRCA genes are intersected with the
 | 3 | ATAC promoter specificity: learned vs DE vs expression-matched null | `12_atac_panels.py` |
 | 3 | precision@k against `resources/retina_markers.csv` | `13_marker_precision.py` |
 | 4 | final figures (`figures/final_*.png`) | `14_final_figures.py` |
+| – | merge the re-run concrete (`--min-steps 4000`), group-lasso and PERSIST runs into `results/*_final/` | `15_merge_runs.py` |
+| – | Pan-human Azimuth label-compatibility check (labels in `resources/panhuman_azimuth_v1/`) | `16_azimuth_labels.py` |
+| – | Figure 1 overview cartoon (`figures/fig1_overview.{pdf,png}`) | `17_fig1_overview.py` |
+| – | per-class auPR on Wang 2022 (`figures/final_wang_per_class.png`) | `18_wang_per_class.py` |
 
 `05_benchmark.py` now also saves `oof.npz` (out-of-fold and Wang probabilities, git-ignored) and each
 fold's HVG universe in `panels.json`. `RETPANEL_DATA` / `RETPANEL_OUT` redirect the data and output
 folders, which is handy on a GCP VM.
+
+## Final results
+
+See `report/final_report.tex`. Main changes since the interim: the concrete selector now trains for at
+least 4,000 optimizer steps (chosen on an inner split of fold-0 training donors), which turned the RGC
+loss into a win. At k = 50 it beats DE on all three subtype tasks in all 3 seeds. Group lasso and
+PERSIST were added as baselines. The DE warm start was dropped because it stayed pinned to the DE panel.
 
 ## Interim status (2026-11-08)
 

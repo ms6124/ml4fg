@@ -127,7 +127,7 @@ lab (Baylor, 87 donors) and Shekhar lab (Harvard, 17 donors). Fine subtype label
 HRCA BC, AC and RGC files, joined on the shared cell identifier. Wang et al.~\cite{wang2022}
 profiled 51{,}645 nuclei from 4 donors with paired RNA and assay for transposase-accessible
 chromatin (ATAC-seq). For ATAC we used the authors' per-cell-type fragment files (13 cell
-types, GEO GSE196235).
+types, Gene Expression Omnibus (GEO) GSE196235).
 
 The Wang file stores only $\log(1+\mathrm{CP10k})$ values (counts per 10{,}000). We recovered
 counts by inverting the transform and dividing each cell by its smallest nonzero value. This is
@@ -162,7 +162,8 @@ $k\in\{10,25,50,100,200\}$ genes: \emph{random} (3 seeds), \emph{HVG} (top $k$ b
 and \emph{DE}, from Wilcoxon one-vs-rest tests in scanpy~\cite{wolf2018}, taking each class's
 top up-regulated genes in turn until $k$ distinct genes were chosen. (iii) \emph{Group lasso}:
 multinomial LR with an L2 penalty on each gene's weights across classes~\cite{yuan2006}, solved
-along a decreasing penalty path with FISTA~\cite{beck2009}. For each $k$ we kept the $k$ genes with
+along a decreasing penalty path with the fast iterative shrinkage-thresholding algorithm 
+(FISTA)~\cite{beck2009}. For each $k$ we kept the $k$ genes with
 the largest weights at the first penalty that selected at least $k$ genes.
 (iv) \emph{PERSIST}~\cite{covert2023}, run with the authors' supervised recipe for $k\le50$.
 
@@ -214,7 +215,8 @@ panel scored 0.804 and DE 0.786, and at $k=50$ they scored 0.947 and 0.943. The 
 bootstrap favoured concrete over DE on Wang at $k=50$ in all three seeds (difference 0.0088 to
 0.0147, 95\% confidence intervals (CIs) above 0), but Wang has only 4 donors, so these intervals
 are optimistic. Group lasso scored 0.950 and PERSIST 0.912. Ranking genes by variance failed
-on cones (Wang auPR 0.06 at $k=25$ and 0.51 at $k=50$) because cone genes are not among the most
+on cones (Wang
+auPR 0.0630 at $k=25$ and 0.514 at $k=50$) because cone genes are not among the most
 variable.
 
 \begin{figure}[t]
